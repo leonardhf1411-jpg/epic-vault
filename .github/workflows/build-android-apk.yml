@@ -1,0 +1,134 @@
+name: Compilar Android APK (EpicVault)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - 'assets/icon-512.png'
+      - '.github/workflows/build-android-apk.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Configurar Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Generar iconos Android (mipmap) desde assets/icon-512.png
+        run: |
+          python3 -c "import PIL" 2>/dev/null || python3 -m pip install --quiet --break-system-packages pillow
+          python3 - << 'EOF'
+          import os
+          from PIL import Image, ImageDraw
+
+          src = Image.open('assets/icon-512.png').convert('RGBA')
+          densities = {
+              'mipmap-mdpi': 48,
+              'mipmap-hdpi': 72,
+              'mipmap-xhdpi': 96,
+              'mipmap-xxhdpi': 144,
+              'mipmap-xxxhdpi': 192,
+          }
+          res_base = 'android/app/src/main/res'
+          for folder, size in densities.items():
+              out_dir = os.path.join(res_base, folder)
+              os.makedirs(out_dir, exist_ok=True)
+              resized = src.resize((size, size), Image.Resampling.LANCZOS)
+
+              # Rounded square launcher icon
+              sq_mask = Image.new('L', (size, size), 0)
+              ImageDraw.Draw(sq_mask).rounded_rectangle([0, 0, size - 1, size - 1], radius=int(size * 0.22), fill=255)
+              sq = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+              sq.paste(resized, (0, 0), sq_mask)
+              sq.save(os.path.join(out_dir, 'ic_launcher.png'))
+
+              # Circular launcher icon
+              rd_mask = Image.new('L', (size, size), 0)
+              ImageDraw.Draw(rd_mask).ellipse([0, 0, size - 1, size - 1], fill=255)
+              rd = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+              rd.paste(resized, (0, 0), rd_mask)
+              rd.save(os.path.join(out_dir, 'ic_launcher_round.png'))
+
+          print('Iconos Android generados correctamente.')
+          EOF
+
+      - name: Preparar firma de lanzamiento (keystore)
+        id: keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
+        run: |
+          KEYSTORE_FILE="$RUNNER_TEMP/epicvault-release.jks"
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 --decode > "$KEYSTORE_FILE"
+            KS_PASS="$KEYSTORE_PASS"
+            K_ALIAS="${KEY_ALIAS:-epicvault}"
+            K_PASS="${KEY_PASS:-$KEYSTORE_PASS}"
+          else
+            KS_PASS="epicvault_release_2026"
+            K_ALIAS="epicvault"
+            K_PASS="epicvault_release_2026"
+            keytool -genkeypair -v \
+              -keystore "$KEYSTORE_FILE" \
+              -storetype PKCS12 \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -alias "$K_ALIAS" \
+              -storepass "$KS_PASS" \
+              -keypass "$K_PASS" \
+              -dname "CN=EpicVault, OU=Personal, O=EpicVault, L=Local, ST=NA, C=US"
+          fi
+          echo "ANDROID_KEYSTORE_PATH=$KEYSTORE_FILE" >> "$GITHUB_ENV"
+          echo "ANDROID_KEYSTORE_PASS=$KS_PASS" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_ALIAS=$K_ALIAS" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_PASS=$K_PASS" >> "$GITHUB_ENV"
+
+      - name: Compilar EpicVault.apk (Release firmado)
+        working-directory: android
+        run: gradle assembleRelease --no-daemon
+
+      - name: Verificar firma del APK
+        run: |
+          APK_SRC="android/app/build/outputs/apk/release/app-release.apk"
+          cp "$APK_SRC" EpicVault.apk
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          "$BUILD_TOOLS/apksigner" verify --verbose EpicVault.apk
+          ls -lh EpicVault.apk
+
+      - name: Subir EpicVault.apk como artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: EpicVault-APK
+          path: EpicVault.apk
+
+      - name: Publicar EpicVault.apk en GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0.0"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" EpicVault.apk --clobber
+          else
+            gh release create "$TAG" EpicVault.apk \
+              --title "EpicVault v1.0.0 (Android APK)" \
+              --notes $'APK instalable de **EpicVault** para Android 7.0+.\n\n- Se conecta automáticamente a tu app en la nube para mantener al día los juegos gratis de Epic Games y tu historial.\n- Abre los enlaces de Epic Games Store directamente en tu navegador.\n- Guarda tus juegos reclamados, notas y registros manuales en tu teléfono.'
+          fi

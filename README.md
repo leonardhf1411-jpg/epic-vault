@@ -38,7 +38,8 @@ App móvil instalable (**PWA**) 100% gratuita que consulta los juegos gratis de 
 
 ## 📱 Instalar en tu celular
 
-- **Android (Chrome):** Abre la URL de tu GitHub Pages → pulsa el botón **Instalar** arriba a la derecha (o menú `⋮` → *Añadir a pantalla de inicio*).
+- **Android (APK nativa):** Descarga e instala directamente el APK desde [GitHub Releases](https://github.com/leonardhf1411-jpg/epic-vault/releases/latest/download/EpicVault.apk).
+- **Android (Chrome PWA):** Abre la URL de tu GitHub Pages → pulsa el botón **Instalar** arriba a la derecha (o menú `⋮` → *Añadir a pantalla de inicio*).
 - **iPhone (Safari):** Abre la URL → pulsa el botón **Compartir** (cuadrado con flecha hacia arriba) → *Añadir a pantalla de inicio*.
 
 ---

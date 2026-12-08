@@ -800,11 +800,20 @@ function setupEvents() {
       notes: state.notes,
       customGames: state.customGames,
     };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const jsonText = JSON.stringify(payload, null, 2);
+    const filename = `epicvault-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
+
+    if (window.AndroidBridge && typeof window.AndroidBridge.shareBackup === 'function') {
+      window.AndroidBridge.shareBackup(filename, jsonText);
+      showToast('Elige dónde guardar tu respaldo');
+      return;
+    }
+
+    const blob = new Blob([jsonText], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `epicvault-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = filename;
     a.click();
     URL.revokeObjectURL(url);
     showToast('Respaldo descargado');
@@ -867,7 +876,31 @@ function registerServiceWorker() {
   }
 }
 
+function setupNativeAndroidHooks() {
+  if (window.AndroidBridge) {
+    document.querySelector('.install-guide')?.classList.add('hidden');
+  }
+  window.__epicVaultHandleBack = () => {
+    const detailOpen = !document.getElementById('detail-modal')?.classList.contains('hidden');
+    if (detailOpen) {
+      closeModal('detail-modal');
+      return true;
+    }
+    const addOpen = !document.getElementById('add-modal')?.classList.contains('hidden');
+    if (addOpen) {
+      closeModal('add-modal');
+      return true;
+    }
+    if (state.activeTab !== 'today') {
+      switchTab('today');
+      return true;
+    }
+    return false;
+  };
+}
+
 setupEvents();
+setupNativeAndroidHooks();
 registerServiceWorker();
 fetchData(false);
 state.countdownTimer = setInterval(updateCountdowns, 1000);
