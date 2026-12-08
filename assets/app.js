@@ -7,10 +7,17 @@ const STORAGE_KEYS = {
 const state = {
   data: null,
   activeTab: 'today',
+  // History filters
   filterStatus: 'all',
   filterYear: 'all',
   sortBy: 'recent',
   searchQuery: '',
+  // Deals filters
+  dealsStore: 'all',
+  dealsFilter: 'all',
+  dealsSort: 'featured',
+  dealsSearch: '',
+  // User local state
   claimed: loadJSON(STORAGE_KEYS.claimed, {}),
   notes: loadJSON(STORAGE_KEYS.notes, {}),
   customGames: loadJSON(STORAGE_KEYS.customGames, []),
@@ -82,6 +89,10 @@ function formatUSD(amount) {
   return `$${num.toFixed(2)}`;
 }
 
+function formatNumber(num) {
+  return new Intl.NumberFormat('es').format(Number(num || 0));
+}
+
 function formatShortDate(iso) {
   if (!iso) return '—';
   const date = new Date(iso);
@@ -129,14 +140,16 @@ function getMonogram(title = '?') {
 }
 
 function renderCoverMarkup(game, small = false) {
-  const src = game.imageWide || game.imageTall;
+  const src = game.imageWide || game.image || game.imageTall || game.steam?.headerImage;
+  const fallback = game.thumb || game.imageTall || '';
   if (src) {
-    return `<img src="${escapeHTML(safeUrl(src))}" alt="${escapeHTML(game.title)}" loading="lazy" />`;
+    const fbAttr = fallback && fallback !== src ? ` data-fallback="${escapeHTML(safeUrl(fallback))}"` : '';
+    return `<img src="${escapeHTML(safeUrl(src))}"${fbAttr} alt="${escapeHTML(game.title)}" loading="lazy" />`;
   }
   return `
     <div class="cover-fallback ${small ? 'sm' : ''}">
       <div class="monogram">${escapeHTML(getMonogram(game.title))}</div>
-      ${small ? '' : `<span class="muted">${escapeHTML(game.seller || 'Epic Games')}</span>`}
+      ${small ? '' : `<span class="muted">${escapeHTML(game.seller || game.storeName || 'Epic Games')}</span>`}
     </div>
   `;
 }
@@ -157,12 +170,36 @@ function getActiveIdsSet() {
   return set;
 }
 
+function renderSteamStrip(steam) {
+  if (!steam?.appId) return '';
+  const bits = [];
+  if (steam.ratingPercent) {
+    bits.push(`<strong>★ ${steam.ratingPercent}%</strong> ${escapeHTML(steam.ratingText || 'Steam')}`);
+  } else if (steam.recommendations) {
+    bits.push(`<strong>★ ${formatNumber(steam.recommendations)}</strong> reseñas`);
+  }
+  if (steam.metacritic) {
+    bits.push(`Metacritic <strong>${steam.metacritic}</strong>`);
+  }
+  if (steam.price > 0) {
+    bits.push(`En Steam: <strong>${escapeHTML(formatUSD(steam.price))}</strong>`);
+  }
+  return `
+    <div class="steam-strip">
+      <span>🎮 Steam: ${bits.length ? bits.join(' · ') : 'Disponible en Steam'}</span>
+      <a href="${escapeHTML(safeUrl(steam.url))}" target="_blank" rel="noopener noreferrer">Ver en Steam ↗</a>
+    </div>
+  `;
+}
+
 function renderToday() {
   const listEl = document.getElementById('today-list');
   const badgeEl = document.getElementById('today-count-badge');
   const navDot = document.getElementById('nav-dot-today');
   const previewWrap = document.getElementById('today-upcoming-preview');
   const previewCard = document.getElementById('today-upcoming-card');
+  const dealsPreviewWrap = document.getElementById('today-deals-preview');
+  const dealsPreviewList = document.getElementById('today-deals-cards');
 
   const current = state.data?.current || [];
   badgeEl.textContent = String(current.length);
@@ -182,6 +219,7 @@ function renderToday() {
       .map((game) => {
         const claimed = isClaimed(game);
         const key = escapeHTML(gameKey(game));
+        const desc = game.steam?.shortDescription || game.description || 'Disponible gratis por tiempo limitado en Epic Games Store.';
         const priceHtml =
           game.originalPrice > 0
             ? `<span class="price-pill"><span class="price-old">${escapeHTML(formatUSD(game.originalPrice))}</span><span class="price-free">GRATIS</span></span>`
@@ -205,7 +243,8 @@ function renderToday() {
             <div class="card-body">
               <h3 class="card-title" data-open-detail="${key}">${escapeHTML(game.title)}</h3>
               <div class="card-meta">${escapeHTML(game.seller || 'Epic Games')} · Hasta ${escapeHTML(formatShortDate(game.endDate))}</div>
-              <p class="card-desc">${escapeHTML(game.description || 'Disponible gratis por tiempo limitado en Epic Games Store.')}</p>
+              ${renderSteamStrip(game.steam)}
+              <p class="card-desc">${escapeHTML(desc)}</p>
               <div class="card-actions">
                 <a class="btn-primary" href="${escapeHTML(safeUrl(game.url))}" target="_blank" rel="noopener noreferrer">
                   Reclamar en Epic ↗
@@ -239,6 +278,139 @@ function renderToday() {
   } else {
     previewWrap.classList.add('hidden');
   }
+
+  const deals = state.data?.deals || [];
+  if (deals.length > 0) {
+    const topEpic = deals.find((d) => d.store === 'epic');
+    const topSteam = deals.find((d) => d.store === 'steam');
+    const picks = [topEpic, topSteam].filter(Boolean);
+    dealsPreviewWrap.classList.remove('hidden');
+    dealsPreviewList.innerHTML = picks
+      .map(
+        (d) => `
+        <div class="preview-card" data-goto="deals">
+          <div class="preview-thumb">${renderCoverMarkup(d, true)}</div>
+          <div class="preview-info">
+            <strong>${escapeHTML(d.title)}</strong>
+            <span>${escapeHTML(d.storeName)} · -${d.discountPercent}% (${escapeHTML(formatUSD(d.normalPrice))} → <strong style="display:inline;color:#34d399">${escapeHTML(formatUSD(d.salePrice))}</strong>)</span>
+          </div>
+        </div>
+      `
+      )
+      .join('');
+  } else {
+    dealsPreviewWrap.classList.add('hidden');
+  }
+}
+
+function renderDeals() {
+  const allDeals = state.data?.deals || [];
+  const q = state.dealsSearch.trim().toLowerCase();
+
+  let filtered = allDeals.filter((deal) => {
+    if (state.dealsStore !== 'all' && deal.store !== state.dealsStore) return false;
+    if (q && !(deal.title || '').toLowerCase().includes(q)) return false;
+
+    if (state.dealsFilter === '50' && (deal.discountPercent || 0) < 50) return false;
+    if (state.dealsFilter === '75' && (deal.discountPercent || 0) < 75) return false;
+    if (state.dealsFilter === 'under10' && Number(deal.salePrice || 999) > 10) return false;
+    if (state.dealsFilter === 'toprated' && Number(deal.steamRatingPercent || 0) < 85) return false;
+    return true;
+  });
+
+  filtered.sort((a, b) => {
+    if (state.dealsSort === 'discount') {
+      return (b.discountPercent || 0) - (a.discountPercent || 0) || (a.salePrice || 0) - (b.salePrice || 0);
+    }
+    if (state.dealsSort === 'price-asc') {
+      return (a.salePrice || 0) - (b.salePrice || 0);
+    }
+    if (state.dealsSort === 'steam-rating') {
+      return (b.steamRatingPercent || 0) - (a.steamRatingPercent || 0) || (b.metacritic || 0) - (a.metacritic || 0);
+    }
+    const scoreA = (a.featured ? 2 : 0) + (a.dealRating || 0) + (a.discountPercent || 0) / 40;
+    const scoreB = (b.featured ? 2 : 0) + (b.dealRating || 0) + (b.discountPercent || 0) / 40;
+    return scoreB - scoreA;
+  });
+
+  const epicTotal = allDeals.filter((d) => d.store === 'epic').length;
+  const steamTotal = allDeals.filter((d) => d.store === 'steam').length;
+
+  document.getElementById('deals-count-badge').textContent = String(filtered.length);
+  document.getElementById('deals-summary-line').textContent =
+    `${epicTotal} en Epic Games · ${steamTotal} en Steam`;
+
+  const listEl = document.getElementById('deals-list');
+  if (!filtered.length) {
+    listEl.innerHTML = `
+      <div class="empty-state">
+        <strong>Sin ofertas para este filtro</strong>
+        Cambia la tienda o limpia los filtros para ver más descuentos.
+      </div>
+    `;
+    return;
+  }
+
+  listEl.innerHTML = filtered
+    .map((deal) => {
+      const storeClass = deal.store === 'steam' ? 'store-steam' : 'store-epic';
+      const metaClass = deal.metacritic >= 75 ? 'meta-high' : 'meta-mid';
+      const showSteamBtn = deal.store === 'epic' && deal.steamUrl;
+
+      return `
+        <article class="deal-card">
+          <div class="deal-media">
+            ${renderCoverMarkup(deal)}
+            <div class="media-badges">
+              <span class="badge ${storeClass}">${escapeHTML(deal.storeName)}</span>
+              <span class="badge discount">-${deal.discountPercent}%</span>
+            </div>
+            ${
+              deal.expiresAt
+                ? `<div class="countdown-overlay">
+                    <span class="countdown-pill" data-countdown="${escapeHTML(deal.expiresAt)}" data-prefix="Termina en">
+                      ${escapeHTML(formatCountdown(deal.expiresAt, 'Termina en'))}
+                    </span>
+                  </div>`
+                : ''
+            }
+          </div>
+          <div class="deal-body">
+            <div class="deal-head">
+              <h3 class="deal-title">${escapeHTML(deal.title)}</h3>
+              <div class="deal-prices">
+                <span class="old">${escapeHTML(formatUSD(deal.normalPrice))}</span>
+                <span class="now">${escapeHTML(formatUSD(deal.salePrice))}</span>
+              </div>
+            </div>
+            <div class="deal-meta-tags">
+              ${
+                deal.steamRatingPercent
+                  ? `<span class="mini-tag steam">★ ${deal.steamRatingPercent}% ${escapeHTML(deal.steamRatingText || 'Steam')}</span>`
+                  : ''
+              }
+              ${
+                deal.metacritic
+                  ? `<span class="mini-tag ${metaClass}">Metacritic ${deal.metacritic}</span>`
+                  : ''
+              }
+              ${deal.featured ? '<span class="mini-tag live">Destacada</span>' : ''}
+            </div>
+            <div class="card-actions ${showSteamBtn ? '' : 'single'}">
+              <a class="btn-primary" href="${escapeHTML(safeUrl(deal.url))}" target="_blank" rel="noopener noreferrer">
+                Ver en ${escapeHTML(deal.storeName)} ↗
+              </a>
+              ${
+                showSteamBtn
+                  ? `<a class="btn-secondary" href="${escapeHTML(safeUrl(deal.steamUrl))}" target="_blank" rel="noopener noreferrer">Ficha Steam ↗</a>`
+                  : ''
+              }
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
 }
 
 function renderUpcoming() {
@@ -318,7 +490,8 @@ function populateYearFilter(allGames) {
   const sortedYears = [...years].sort((a, b) => Number(b) - Number(a));
   const currentValue = state.filterYear;
 
-  select.innerHTML = `<option value="all">Todos</option>` +
+  select.innerHTML =
+    `<option value="all">Todos</option>` +
     sortedYears.map((y) => `<option value="${y}">${y}</option>`).join('');
   select.value = sortedYears.includes(currentValue) ? currentValue : 'all';
   state.filterYear = select.value;
@@ -333,7 +506,8 @@ function renderHistory() {
 
   let filtered = allGames.filter((game) => {
     if (q) {
-      const hay = `${game.title || ''} ${game.seller || ''} ${state.notes[gameKey(game)] || ''}`.toLowerCase();
+      const genresText = (game.steam?.genres || []).join(' ');
+      const hay = `${game.title || ''} ${game.seller || ''} ${genresText} ${state.notes[gameKey(game)] || ''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
 
@@ -360,6 +534,9 @@ function renderHistory() {
     }
     if (state.sortBy === 'price-desc') {
       return (b.originalPrice || 0) - (a.originalPrice || 0);
+    }
+    if (state.sortBy === 'metacritic') {
+      return (b.steam?.metacritic || 0) - (a.steam?.metacritic || 0);
     }
     if (state.sortBy === 'title') {
       return (a.title || '').localeCompare(b.title || '', 'es');
@@ -404,6 +581,8 @@ function renderHistory() {
             <div class="history-tags">
               ${isLive ? '<span class="mini-tag live">Gratis hoy</span>' : ''}
               ${game.originalPrice > 0 ? `<span class="mini-tag">${escapeHTML(formatUSD(game.originalPrice))}</span>` : ''}
+              ${game.steam?.ratingPercent ? `<span class="mini-tag steam">★ ${game.steam.ratingPercent}%</span>` : ''}
+              ${game.steam?.metacritic ? `<span class="mini-tag meta-high">MC ${game.steam.metacritic}</span>` : ''}
               ${times > 1 ? `<span class="mini-tag repeat">Regalado ${times}x</span>` : ''}
               ${game.isCustom ? '<span class="mini-tag custom">Manual</span>' : ''}
               ${state.notes[gameKey(game)] ? '<span class="mini-tag">📝 Nota</span>' : ''}
@@ -432,11 +611,13 @@ function renderVault() {
 
   const totalValue = allGames.reduce((s, g) => s + Number(g.originalPrice || 0), 0);
   const savedValue = claimedGames.reduce((s, g) => s + Number(g.originalPrice || 0), 0);
-  const pricedGames = allGames.filter((g) => Number(g.originalPrice || 0) > 0);
-  const avgPrice = pricedGames.length ? totalValue / pricedGames.length : 0;
   const totalGiveaways = allGames.reduce((s, g) => s + (g.timesFree || g.periods?.length || 1), 0);
   const repeatedCount = allGames.filter((g) => (g.timesFree || g.periods?.length || 1) > 1).length;
   const pct = totalGames ? Math.round((claimedCount / totalGames) * 100) : 0;
+
+  const deals = state.data?.deals || [];
+  const epicDeals = deals.filter((d) => d.store === 'epic').length;
+  const steamDeals = deals.filter((d) => d.store === 'steam').length;
 
   document.getElementById('stat-saved').textContent = formatUSD(savedValue);
   document.getElementById('stat-saved-sub').textContent = `de ${formatUSD(totalValue)} registrados`;
@@ -444,12 +625,12 @@ function renderVault() {
   document.getElementById('stat-rate').textContent = `${pct}% reclamados`;
   document.getElementById('stat-giveaways').textContent = String(totalGiveaways);
   document.getElementById('stat-repeated').textContent = `${repeatedCount} repetidos`;
-  document.getElementById('stat-avg').textContent = formatUSD(avgPrice);
+  document.getElementById('stat-deals').textContent = String(deals.length);
+  document.getElementById('stat-deals-sub').textContent = `${epicDeals} Epic · ${steamDeals} Steam`;
 
   document.getElementById('progress-pct').textContent = `${pct}%`;
   document.getElementById('progress-fill').style.width = `${pct}%`;
 
-  // Gráfica por año
   const byYear = new Map();
   for (const g of allGames) {
     const iso = g.lastFreeStart || g.firstFreeStart;
@@ -488,13 +669,46 @@ function renderVault() {
 
   const cloudEl = document.getElementById('cloud-status-detail');
   cloudEl.textContent = state.data?.lastSync
-    ? `Última actualización automática: ${formatDateTime(state.data.lastSync)} (${state.data.locale || 'es-ES'} / ${state.data.country || 'US'}).`
+    ? `Última actualización automática: ${formatDateTime(state.data.lastSync)} (Epic + Steam).`
     : 'Sin conexión inicial con data/games.json.';
 }
 
 function findGameByKey(key) {
   const all = [...(state.data?.current || []), ...getCombinedHistory()];
   return all.find((g) => gameKey(g) === key) || null;
+}
+
+function renderSteamDetailSection(steam) {
+  if (!steam?.appId) return '';
+  const platforms = [];
+  if (steam.platforms?.windows) platforms.push('Windows');
+  if (steam.platforms?.mac) platforms.push('Mac');
+  if (steam.platforms?.linux) platforms.push('Linux');
+
+  return `
+    <div class="steam-detail-card">
+      <div class="steam-detail-head">
+        <h4>Información en Steam</h4>
+        ${
+          steam.price > 0
+            ? `<span class="mini-tag steam">Hoy en Steam: ${escapeHTML(formatUSD(steam.price))}${steam.discountPercent > 0 ? ` (-${steam.discountPercent}%)` : ''}</span>`
+            : ''
+        }
+      </div>
+      <div class="steam-detail-grid">
+        ${steam.ratingPercent ? `<span class="mini-tag steam">★ ${steam.ratingPercent}% ${escapeHTML(steam.ratingText || '')}</span>` : ''}
+        ${steam.recommendations ? `<span class="mini-tag">${formatNumber(steam.recommendations)} reseñas</span>` : ''}
+        ${steam.metacritic ? `<span class="mini-tag meta-high">Metacritic ${steam.metacritic}</span>` : ''}
+        ${steam.releaseDate ? `<span class="mini-tag">Lanzamiento: ${escapeHTML(steam.releaseDate)}</span>` : ''}
+        ${platforms.length ? `<span class="mini-tag">${escapeHTML(platforms.join(' / '))}</span>` : ''}
+        ${steam.controllerSupport ? `<span class="mini-tag">🎮 Mando: ${escapeHTML(steam.controllerSupport)}</span>` : ''}
+        ${(steam.genres || []).map((g) => `<span class="mini-tag">${escapeHTML(g)}</span>`).join('')}
+      </div>
+      <a class="steam-link-btn" href="${escapeHTML(safeUrl(steam.url))}" target="_blank" rel="noopener noreferrer">
+        Ver ficha y reseñas en Steam ↗
+      </a>
+    </div>
+  `;
 }
 
 function openDetailModal(key) {
@@ -509,6 +723,7 @@ function openDetailModal(key) {
       ? game.periods
       : [{ startDate: game.startDate || game.lastFreeStart, endDate: game.endDate || game.lastFreeEnd }];
   const currentNote = state.notes[key] || '';
+  const desc = game.steam?.shortDescription || game.description || 'Sin descripción disponible.';
 
   content.innerHTML = `
     <div class="detail-cover">${renderCoverMarkup(game)}</div>
@@ -519,10 +734,12 @@ function openDetailModal(key) {
       ${periods.length > 1 ? `<span class="mini-tag repeat">Regalado ${periods.length} veces</span>` : ''}
       ${game.isCustom ? '<span class="mini-tag custom">Registro manual</span>' : ''}
     </div>
-    <p class="detail-desc">${escapeHTML(game.description || 'Sin descripción disponible.')}</p>
+    <p class="detail-desc">${escapeHTML(desc)}</p>
+
+    ${renderSteamDetailSection(game.steam)}
 
     <div class="timeline-box">
-      <h4>Fechas en las que estuvo gratis</h4>
+      <h4>Fechas gratis en Epic Games</h4>
       <ul class="timeline-list">
         ${periods
           .map(
@@ -612,6 +829,7 @@ function renderAll() {
     : 'Modo sin conexión';
 
   renderToday();
+  renderDeals();
   renderUpcoming();
   renderHistory();
   renderVault();
@@ -645,12 +863,12 @@ async function fetchData(bustCache = false) {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.data = await res.json();
     renderAll();
-    if (bustCache) showToast('Catálogo actualizado');
+    if (bustCache) showToast('Catálogo y ofertas actualizados');
   } catch (err) {
     console.error('Error cargando data/games.json:', err);
     showToast('No se pudo actualizar (usando datos locales)');
     if (!state.data) {
-      state.data = { current: [], upcoming: [], history: [], lastSync: null };
+      state.data = { current: [], upcoming: [], deals: [], history: [], lastSync: null };
       renderAll();
     }
   } finally {
@@ -659,6 +877,21 @@ async function fetchData(bustCache = false) {
 }
 
 function setupEvents() {
+  // Fallback automático para imágenes que fallen en ofertas
+  document.addEventListener(
+    'error',
+    (e) => {
+      const img = e.target;
+      if (img?.tagName !== 'IMG') return;
+      const fb = img.dataset.fallback;
+      if (fb && img.src !== fb) {
+        img.dataset.fallback = '';
+        img.src = fb;
+      }
+    },
+    true
+  );
+
   // Bottom nav
   document.querySelectorAll('.nav-item').forEach((btn) => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
@@ -689,7 +922,43 @@ function setupEvents() {
   // Refresh button
   document.getElementById('btn-refresh').addEventListener('click', () => fetchData(true));
 
-  // Search & filters
+  // Deals filters
+  document.getElementById('deals-store-segment').addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    state.dealsStore = btn.dataset.store;
+    document.querySelectorAll('#deals-store-segment .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+    renderDeals();
+  });
+
+  const dealsSearchInput = document.getElementById('deals-search');
+  const clearDealsBtn = document.getElementById('btn-clear-deals-search');
+  dealsSearchInput.addEventListener('input', () => {
+    state.dealsSearch = dealsSearchInput.value;
+    clearDealsBtn.classList.toggle('hidden', !state.dealsSearch);
+    renderDeals();
+  });
+  clearDealsBtn.addEventListener('click', () => {
+    dealsSearchInput.value = '';
+    state.dealsSearch = '';
+    clearDealsBtn.classList.add('hidden');
+    renderDeals();
+  });
+
+  document.getElementById('deals-chips').addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    state.dealsFilter = chip.dataset.dealFilter;
+    document.querySelectorAll('#deals-chips .chip').forEach((c) => c.classList.toggle('active', c === chip));
+    renderDeals();
+  });
+
+  document.getElementById('deals-sort').addEventListener('change', (e) => {
+    state.dealsSort = e.target.value;
+    renderDeals();
+  });
+
+  // History search & filters
   const searchInput = document.getElementById('history-search');
   const clearBtn = document.getElementById('btn-clear-search');
   searchInput.addEventListener('input', () => {
@@ -868,14 +1137,6 @@ function setupEvents() {
   });
 }
 
-function registerServiceWorker() {
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch((err) => {
-      console.warn('Service Worker no registrado:', err);
-    });
-  }
-}
-
 function setupNativeAndroidHooks() {
   if (window.AndroidBridge) {
     document.querySelector('.install-guide')?.classList.add('hidden');
@@ -897,6 +1158,14 @@ function setupNativeAndroidHooks() {
     }
     return false;
   };
+}
+
+function registerServiceWorker() {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch((err) => {
+      console.warn('Service Worker no registrado:', err);
+    });
+  }
 }
 
 setupEvents();

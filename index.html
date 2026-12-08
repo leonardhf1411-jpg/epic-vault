@@ -7,8 +7,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="EpicVault" />
-  <meta name="description" content="Tu bóveda personal de juegos gratis de Epic Games: actuales, próximos e historial completo." />
-  <title>EpicVault — Juegos Gratis Epic Games</title>
+  <meta name="description" content="Tu bóveda personal de juegos gratis de Epic Games, descuentos de Epic y Steam, reseñas de Steam e historial completo." />
+  <title>EpicVault — Epic Games &amp; Steam</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
@@ -43,7 +43,7 @@
         <div class="section-header">
           <div>
             <h2>Gratis ahora</h2>
-            <p class="muted">Reclámalos antes de que termine el contador</p>
+            <p class="muted">Reclámalos en Epic antes de que acabe el contador</p>
           </div>
           <span id="today-count-badge" class="count-pill">0</span>
         </div>
@@ -58,9 +58,66 @@
           </div>
           <div id="today-upcoming-card"></div>
         </div>
+
+        <!-- Mini preview de ofertas destacadas -->
+        <div id="today-deals-preview" class="preview-block hidden">
+          <div class="section-header compact">
+            <h3>Ofertas top (Epic &amp; Steam)</h3>
+            <button type="button" class="text-link" data-goto="deals">Ver ofertas →</button>
+          </div>
+          <div id="today-deals-cards" class="mini-deals-stack"></div>
+        </div>
       </section>
 
-      <!-- TAB 2: PRÓXIMOS -->
+      <!-- TAB 2: OFERTAS (EPIC + STEAM) -->
+      <section id="view-deals" class="tab-view" aria-label="Ofertas y Descuentos">
+        <div class="section-header">
+          <div>
+            <h2>Descuentos activos</h2>
+            <p id="deals-summary-line" class="muted">Mejores rebajas en Epic Games y Steam</p>
+          </div>
+          <span id="deals-count-badge" class="count-pill amber">0</span>
+        </div>
+
+        <div class="filters-box">
+          <!-- Selector de tienda -->
+          <div class="store-segment" id="deals-store-segment" role="group" aria-label="Filtrar por tienda">
+            <button type="button" class="seg-btn active" data-store="all">Todas</button>
+            <button type="button" class="seg-btn" data-store="epic">Epic Games</button>
+            <button type="button" class="seg-btn" data-store="steam">Steam</button>
+          </div>
+
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="deals-search" type="search" placeholder="Buscar juego en oferta..." autocomplete="off" />
+            <button id="btn-clear-deals-search" class="clear-input hidden" type="button" aria-label="Limpiar búsqueda">×</button>
+          </div>
+
+          <div class="chips-row" id="deals-chips" role="group" aria-label="Filtros rápidos de descuento">
+            <button type="button" class="chip active" data-deal-filter="all">Todos</button>
+            <button type="button" class="chip" data-deal-filter="50">50%+ OFF</button>
+            <button type="button" class="chip" data-deal-filter="75">75%+ OFF</button>
+            <button type="button" class="chip" data-deal-filter="under10">Menos de $10</button>
+            <button type="button" class="chip" data-deal-filter="toprated">★ 85%+ Steam</button>
+          </div>
+
+          <div class="selects-row single-select">
+            <label class="select-field">
+              <span>Ordenar por</span>
+              <select id="deals-sort">
+                <option value="featured">Destacadas</option>
+                <option value="discount">Mayor % descuento</option>
+                <option value="price-asc">Precio más bajo</option>
+                <option value="steam-rating">Mejor nota Steam</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="deals-list" class="card-stack"></div>
+      </section>
+
+      <!-- TAB 3: PRÓXIMOS -->
       <section id="view-upcoming" class="tab-view" aria-label="Próximos">
         <div class="section-header">
           <div>
@@ -72,7 +129,7 @@
         <div id="upcoming-list" class="card-stack"></div>
       </section>
 
-      <!-- TAB 3: HISTORIAL -->
+      <!-- TAB 4: HISTORIAL -->
       <section id="view-history" class="tab-view" aria-label="Historial">
         <div class="section-header">
           <div>
@@ -85,11 +142,10 @@
           </button>
         </div>
 
-        <!-- Búsqueda y filtros -->
         <div class="filters-box">
           <div class="search-wrap">
             <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="history-search" type="search" placeholder="Buscar juego o estudio..." autocomplete="off" />
+            <input id="history-search" type="search" placeholder="Buscar juego, género o estudio..." autocomplete="off" />
             <button id="btn-clear-search" class="clear-input hidden" type="button" aria-label="Limpiar búsqueda">×</button>
           </div>
 
@@ -114,6 +170,7 @@
                 <option value="recent">Más recientes</option>
                 <option value="oldest">Más antiguos</option>
                 <option value="price-desc">Mayor valor ($)</option>
+                <option value="metacritic">Mayor Metacritic</option>
                 <option value="title">A → Z</option>
               </select>
             </label>
@@ -123,7 +180,7 @@
         <div id="history-list" class="history-list"></div>
       </section>
 
-      <!-- TAB 4: MI BÓVEDA / ESTADÍSTICAS -->
+      <!-- TAB 5: MI BÓVEDA / ESTADÍSTICAS -->
       <section id="view-vault" class="tab-view" aria-label="Mi Bóveda">
         <div class="section-header">
           <div>
@@ -132,7 +189,6 @@
           </div>
         </div>
 
-        <!-- KPIs -->
         <div class="kpi-grid">
           <div class="kpi-card highlight">
             <span class="kpi-label">Ahorro reclamado</span>
@@ -150,13 +206,12 @@
             <span id="stat-repeated" class="kpi-sub">0 repetidos</span>
           </div>
           <div class="kpi-card">
-            <span class="kpi-label">Valor promedio</span>
-            <strong id="stat-avg" class="kpi-value">$0.00</strong>
-            <span class="kpi-sub">por juego pago</span>
+            <span class="kpi-label">Ofertas activas</span>
+            <strong id="stat-deals" class="kpi-value">0</strong>
+            <span id="stat-deals-sub" class="kpi-sub">Epic + Steam</span>
           </div>
         </div>
 
-        <!-- Barra de progreso de colección -->
         <div class="panel-card">
           <div class="panel-row">
             <h3>Progreso de colección</h3>
@@ -168,7 +223,6 @@
           <p class="panel-hint">Marca los juegos que ya reclamaste en <strong>Hoy</strong> o en el <strong>Historial</strong> para llevar tu conteo real.</p>
         </div>
 
-        <!-- Gráfica por año -->
         <div class="panel-card">
           <div class="panel-row">
             <h3>Actividad por año</h3>
@@ -180,7 +234,6 @@
           <div id="year-chart" class="year-chart"></div>
         </div>
 
-        <!-- Respaldo y sincronización -->
         <div class="panel-card">
           <h3>Respaldo de tu colección</h3>
           <p class="panel-hint">Tus juegos marcados como reclamados, notas y registros manuales se guardan en este celular. Exporta una copia cuando quieras cambiar de dispositivo.</p>
@@ -193,48 +246,55 @@
           </div>
         </div>
 
-        <!-- Info de nube e instalación -->
         <div class="panel-card info-card">
           <h3>Sincronización en la nube</h3>
           <p id="cloud-status-detail" class="panel-hint">Esperando datos...</p>
           <details class="install-guide">
             <summary>¿Cómo instalar como app en mi celular?</summary>
             <ul>
+              <li><strong>Android (APK):</strong> Descarga <em>EpicVault.apk</em> desde GitHub Releases para instalarla como app nativa.</li>
               <li><strong>Android (Chrome):</strong> Toca el botón <em>Instalar</em> arriba o menú ⋮ → <em>Añadir a pantalla de inicio</em>.</li>
-              <li><strong>iPhone (Safari):</strong> Toca el botón <em>Compartir</em> (cuadrado con flecha) → <em>Añadir a pantalla de inicio</em>.</li>
+              <li><strong>iPhone (Safari):</strong> Toca <em>Compartir</em> → <em>Añadir a pantalla de inicio</em>.</li>
             </ul>
           </details>
         </div>
       </section>
     </main>
 
-    <!-- Bottom Tab Navigation -->
+    <!-- Bottom Tab Navigation (5 tabs) -->
     <nav class="bottom-nav" aria-label="Navegación principal">
       <button type="button" class="nav-item active" data-tab="today">
         <span class="nav-icon-wrap">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
           <span id="nav-dot-today" class="nav-dot hidden"></span>
         </span>
         <span>Hoy</span>
       </button>
 
+      <button type="button" class="nav-item" data-tab="deals">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        </span>
+        <span>Ofertas</span>
+      </button>
+
       <button type="button" class="nav-item" data-tab="upcoming">
         <span class="nav-icon-wrap">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         </span>
         <span>Próximos</span>
       </button>
 
       <button type="button" class="nav-item" data-tab="history">
         <span class="nav-icon-wrap">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
         </span>
         <span>Historial</span>
       </button>
 
       <button type="button" class="nav-item" data-tab="vault">
         <span class="nav-icon-wrap">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </span>
         <span>Bóveda</span>
       </button>

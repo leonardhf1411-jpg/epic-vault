@@ -253,6 +253,12 @@ body {
   color: #c4b5fd;
 }
 
+.count-pill.amber {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.42);
+  color: #fcd34d;
+}
+
 .text-link {
   border: none;
   background: none;
@@ -1063,12 +1069,12 @@ body {
   max-width: 540px;
   height: calc(var(--nav-height) + var(--safe-bottom));
   padding-bottom: var(--safe-bottom);
-  background: rgba(11, 14, 20, 0.9);
+  background: rgba(11, 14, 20, 0.92);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-top: 1px solid var(--border);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   z-index: 40;
 }
 
@@ -1080,8 +1086,8 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  font-size: 0.7rem;
+  gap: 3px;
+  font-size: 0.66rem;
   font-weight: 700;
   cursor: pointer;
   transition: color 0.16s ease;
@@ -1360,4 +1366,229 @@ body {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   max-width: 90vw;
   text-align: center;
+}
+
+/* Store Segment & Deals UI */
+.store-segment {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.seg-btn {
+  height: 36px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.seg-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 120, 242, 0.35);
+}
+
+.selects-row.single-select {
+  grid-template-columns: 1fr;
+}
+
+.deal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.deal-media {
+  position: relative;
+  aspect-ratio: 460 / 215;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.deal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.deal-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 11, 17, 0.25) 0%, transparent 45%, rgba(17, 22, 34, 0.94) 100%);
+  pointer-events: none;
+}
+
+.badge.store-epic {
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #f8fafc;
+}
+
+.badge.store-steam {
+  background: rgba(23, 56, 92, 0.92);
+  border: 1px solid rgba(102, 192, 244, 0.55);
+  color: #7dd3fc;
+}
+
+.badge.discount {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #022017;
+  font-size: 0.8rem;
+  font-weight: 900;
+  padding: 5px 10px;
+}
+
+.deal-body {
+  padding: 12px 14px 14px;
+}
+
+.deal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.deal-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.deal-prices {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.deal-prices .old {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.deal-prices .now {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #34d399;
+}
+
+.deal-meta-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 11px;
+}
+
+.mini-tag.steam {
+  background: rgba(27, 73, 117, 0.42);
+  border: 1px solid rgba(102, 192, 244, 0.3);
+  color: #93d5ff;
+}
+
+.mini-tag.meta-high {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
+.mini-tag.meta-mid {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+}
+
+/* Steam Info Panel inside Today & Detail Modal */
+.steam-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 11px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: rgba(23, 56, 92, 0.28);
+  border: 1px solid rgba(102, 192, 244, 0.24);
+  font-size: 0.76rem;
+  color: #cde8ff;
+}
+
+.steam-strip strong {
+  color: #7dd3fc;
+}
+
+.steam-strip a {
+  margin-left: auto;
+  color: #7dd3fc;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.steam-detail-card {
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(23, 56, 92, 0.36), rgba(17, 22, 34, 0.9));
+  border: 1px solid rgba(102, 192, 244, 0.28);
+  margin-bottom: 14px;
+}
+
+.steam-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.steam-detail-head h4 {
+  margin: 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #7dd3fc;
+}
+
+.steam-detail-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.steam-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 38px;
+  border-radius: 11px;
+  background: rgba(27, 73, 117, 0.55);
+  border: 1px solid rgba(102, 192, 244, 0.4);
+  color: #e0f2fe;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mini-deals-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
