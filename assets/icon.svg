@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#111C35"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00C2FF"/>
+      <stop offset="100%" stop-color="#0066FF"/>
+    </linearGradient>
+    <linearGradient id="emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="4"/>
+  <!-- Shield / Vault Hexagon -->
+  <path d="M256 76 L402 146 V268 C402 356 338 418 256 446 C174 418 110 356 110 268 V146 Z" fill="rgba(0,120,242,0.14)" stroke="url(#accent)" stroke-width="14" stroke-linejoin="round"/>
+  <!-- Stylized Gamepad / Vault Emblem -->
+  <path d="M188 214 H324 C346 214 362 232 362 254 C362 276 346 294 324 294 H292 L274 272 H238 L220 294 H188 C166 294 150 276 150 254 C150 232 166 214 188 214 Z" fill="url(#accent)"/>
+  <!-- D-Pad -->
+  <rect x="184" y="246" width="32" height="12" rx="4" fill="#0B0E14"/>
+  <rect x="194" y="236" width="12" height="32" rx="4" fill="#0B0E14"/>
+  <!-- Buttons -->
+  <circle cx="308" cy="242" r="8" fill="#0B0E14"/>
+  <circle cx="326" cy="258" r="8" fill="#0B0E14"/>
+  <!-- Free Check Badge -->
+  <circle cx="352" cy="146" r="42" fill="url(#emerald)"/>
+  <path d="M334 146 L347 159 L372 132" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

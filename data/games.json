@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "lastSync": "2026-12-08T20:45:43.846Z",
+  "locale": "es-ES",
+  "country": "US",
+  "current": [
+    {
+      "id": "72bd05148adb4e2cacb8b2efaa4c0297",
+      "title": "Strange Antiquities",
+      "description": "Strange Antiquities is a game set in Undermere, where you explore occult artifacts and solve dark mysteries. As an apprentice thaumaturge, you'll identify magical items and help townsfolk. A sequel to Strange Horticulture, it blends exploration to uncover strange secrets.",
+      "seller": "Iceberg Interactive",
+      "offerType": "BASE_GAME",
+      "url": "https://store.epicgames.com/es-ES/p/strange-antiquities-e37660",
+      "imageWide": "https://cdn1.epicgames.com/spt-assets/d0e3b7c3690c485ca7a435d298262ab2/strange-antiquities-1kl5s.png",
+      "imageTall": "https://cdn1.epicgames.com/spt-assets/d0e3b7c3690c485ca7a435d298262ab2/strange-antiquities-1ozyj.png",
+      "originalPrice": 17.99,
+      "originalPriceFormatted": "17,99 US$",
+      "currency": "USD",
+      "startDate": "2026-12-03T16:00:00.000Z",
+      "endDate": "2026-12-10T16:00:00.000Z",
+      "isMystery": false
+    }
+  ],
+  "upcoming": [
+    {
+      "id": "641526672f1141f68b0c0d2ae293e523",
+      "title": "Mystery Game 1 - Holiday Sale 2026",
+      "description": "Mystery Game 1 - Holiday Sale 2026",
+      "seller": "Epic Games Store",
+      "offerType": "OTHERS",
+      "url": "https://store.epicgames.com/es-ES/free-games",
+      "imageWide": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+      "imageTall": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-1200x1600_1200x1600-a148525911534c89b68b79a95df09121",
+      "originalPrice": 0,
+      "originalPriceFormatted": null,
+      "currency": "USD",
+      "startDate": "2026-12-10T16:00:00.000Z",
+      "endDate": "2026-12-17T16:00:00.000Z",
+      "isMystery": true
+    }
+  ],
+  "history": [
+    {
+      "id": "72bd05148adb4e2cacb8b2efaa4c0297",
+      "title": "Strange Antiquities",
+      "description": "Strange Antiquities is a game set in Undermere, where you explore occult artifacts and solve dark mysteries. As an apprentice thaumaturge, you'll identify magical items and help townsfolk. A sequel to Strange Horticulture, it blends exploration to uncover strange secrets.",
+      "seller": "Iceberg Interactive",
+      "offerType": "BASE_GAME",
+      "url": "https://store.epicgames.com/es-ES/p/strange-antiquities-e37660",
+      "imageWide": "https://cdn1.epicgames.com/spt-assets/d0e3b7c3690c485ca7a435d298262ab2/strange-antiquities-1kl5s.png",
+      "imageTall": "https://cdn1.epicgames.com/spt-assets/d0e3b7c3690c485ca7a435d298262ab2/strange-antiquities-1ozyj.png",
+      "originalPrice": 17.99,
+      "originalPriceFormatted": "17,99 US$",
+      "currency": "USD",
+      "firstFreeStart": "2026-12-03T16:00:00.000Z",
+      "lastFreeStart": "2026-12-03T16:00:00.000Z",
+      "lastFreeEnd": "2026-12-10T16:00:00.000Z",
+      "timesFree": 1,
+      "periods": [
+        {
+          "startDate": "2026-12-03T16:00:00.000Z",
+          "endDate": "2026-12-10T16:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "seed-bread-fred",
+      "title": "Bread & Fred",
+      "description": "Agarra a tu mejor amigo para escalar una montaña nevada unidos por una cuerda en este exigente y divertido juego cooperativo de plataformas con pingüinos.",
+      "seller": "Apogee Entertainment",
+      "offerType": "BASE_GAME",
+      "url": "https://store.epicgames.com/es-ES/p/bread-and-fred-1db362",
+      "imageWide": null,
+      "imageTall": null,
+      "originalPrice": 14.99,
+      "originalPriceFormatted": "14,99 US$",
+      "currency": "USD",
+      "firstFreeStart": "2026-11-26T16:00:00.000Z",
+      "lastFreeStart": "2026-11-26T16:00:00.000Z",
+      "lastFreeEnd": "2026-12-03T16:00:00.000Z",
+      "timesFree": 1,
+      "periods": [
+        {
+          "startDate": "2026-11-26T16:00:00.000Z",
+          "endDate": "2026-12-03T16:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "seed-mark-of-the-deep",
+      "title": "Mark of the Deep",
+      "description": "Una aventura pirata épica que combina exploración tipo Metroidvania con combates estilo Souls-like en una isla maldita.",
+      "seller": "Light Up Games",
+      "offerType": "BASE_GAME",
+      "url": "https://store.epicgames.com/es-ES/p/mark-of-the-deep-f7dc08",
+      "imageWide": null,
+      "imageTall": null,
+      "originalPrice": 24.99,
+      "originalPriceFormatted": "24,99 US$",
+      "currency": "USD",
+      "firstFreeStart": "2026-11-19T16:00:00.000Z",
+      "lastFreeStart": "2026-11-19T16:00:00.000Z",
+      "lastFreeEnd": "2026-11-26T16:00:00.000Z",
+      "timesFree": 1,
+      "periods": [
+        {
+          "startDate": "2026-11-19T16:00:00.000Z",
+          "endDate": "2026-11-26T16:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "seed-knightica",
+      "title": "Knightica",
+      "description": "Autobattler roguelike táctico por turnos donde reclutas, posicionas y mejoras tu ejército para defender el reino.",
+      "seller": "Goblinz Publishing",
+      "offerType": "BASE_GAME",
+      "url": "https://store.epicgames.com/es-ES/p/knightica-3be45c",
+      "imageWide": null,
+      "imageTall": null,
+      "originalPrice": 14.99,
+      "originalPriceFormatted": "14,99 US$",
+      "currency": "USD",
+      "firstFreeStart": "2026-11-12T16:00:00.000Z",
+      "lastFreeStart": "2026-11-12T16:00:00.000Z",
+      "lastFreeEnd": "2026-11-19T16:00:00.000Z",
+      "timesFree": 1,
+      "periods": [
+        {
+          "startDate": "2026-11-12T16:00:00.000Z",
+          "endDate": "2026-11-19T16:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "af6b823b8698465f9aedc3bddf2e8686",
+      "title": "TerraScape",
+      "description": "Construye reinos espectaculares sobre islas flotantes colocando edificios estratégicamente en este acogedor rompecabezas de construcción medieval. Descubre combinaciones secretas, enfréntate a desafíos semanales y explora mapas generados de forma procedimental en distintos modos para un jugador y multijugador.",
+      "seller": "Bitfall Studios GmbH",
+      "offerType": "BASE_GAME",
+      "url": "https://store.epicgames.com/es-ES/p/terrascape-2b12b1",
+      "imageWide": "https://cdn1.epicgames.com/spt-assets/a740a2eed807469f88b9dff17e7cd3a3/terrascape-j7p8d.png",
+      "imageTall": "https://cdn1.epicgames.com/spt-assets/a740a2eed807469f88b9dff17e7cd3a3/terrascape-x908b.png",
+      "originalPrice": 16.99,
+      "originalPriceFormatted": "16,99 US$",
+      "currency": "USD",
+      "firstFreeStart": "2026-10-08T15:00:00.000Z",
+      "lastFreeStart": "2026-10-08T15:00:00.000Z",
+      "lastFreeEnd": "2026-10-15T15:00:00.000Z",
+      "timesFree": 1,
+      "periods": [
+        {
+          "startDate": "2026-10-08T15:00:00.000Z",
+          "endDate": "2026-10-15T15:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "c76046dddcdb43619c33ce0395941033",
+      "title": "Luftrausers",
+      "description": "The skies are aflame and the seas will overflow with wreckage in Vlambeer’s stylish arcade shooter LUFTRAUSERS! Take to the skies in customized fighter planes to battle battleships, submarines, and rival aces for glory, honor, and high scores.",
+      "seller": "Devolver Digital, Inc.",
+      "offerType": "BASE_GAME",
+      "url": "https://store.epicgames.com/es-ES/p/luftrausers-51e5e9",
+      "imageWide": "https://cdn1.epicgames.com/spt-assets/85ddeeec9d4243b3a2d78aab87bfae7f/luftrausers-1mxb1.png",
+      "imageTall": "https://cdn1.epicgames.com/spt-assets/85ddeeec9d4243b3a2d78aab87bfae7f/luftrausers-11phb.png",
+      "originalPrice": 9.99,
+      "originalPriceFormatted": "9,99 US$",
+      "currency": "USD",
+      "firstFreeStart": "2026-09-10T15:00:00.000Z",
+      "lastFreeStart": "2026-09-10T15:00:00.000Z",
+      "lastFreeEnd": "2026-09-17T15:00:00.000Z",
+      "timesFree": 1,
+      "periods": [
+        {
+          "startDate": "2026-09-10T15:00:00.000Z",
+          "endDate": "2026-09-17T15:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "be5600439b434624802764f704755cde",
+      "title": "Ghostrunner 2",
+      "description": "Ghostrunner 2 es acción hardcore en primera persona con katanas en un mundo ciberpunk postapocalíptico. Con lo que gustó de Ghostrunner e increíbles batallas contra jefes, más habilidades, una historia interactiva, niveles en moto y más acción ciber ninja. ",
+      "seller": "505 Games",
+      "offerType": "BASE_GAME",
+      "url": "https://store.epicgames.com/es-ES/p/ghostrunner-2",
+      "imageWide": "https://cdn1.epicgames.com/offer/708f57aaa04b42ef885be16c8288f0ac/EGS_Ghostrunner2_OneMoreLevel_S1_2560x1440-15845148fae1d0cfd7f3e98c9b3ba6ba",
+      "imageTall": "https://cdn1.epicgames.com/offer/708f57aaa04b42ef885be16c8288f0ac/EGS_Ghostrunner2_OneMoreLevel_S2_1200x1600-12ae7597b946ad94ac75680eb735be07",
+      "originalPrice": 39.99,
+      "originalPriceFormatted": "39,99 US$",
+      "currency": "USD",
+      "firstFreeStart": "2024-12-26T16:00:00.000Z",
+      "lastFreeStart": "2025-09-11T15:00:00.000Z",
+      "lastFreeEnd": "2025-09-18T15:00:00.000Z",
+      "timesFree": 2,
+      "periods": [
+        {
+          "startDate": "2025-09-11T15:00:00.000Z",
+          "endDate": "2025-09-18T15:00:00.000Z"
+        },
+        {
+          "startDate": "2024-12-26T16:00:00.000Z",
+          "endDate": "2024-12-27T16:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "f967cff9761c4198b4e972cfd71e40d7",
+      "title": "Monument Valley",
+      "description": "Embárcate en un viaje de perdón a través de entornos imposibles y rompecabezas ilusorios. Sumérgete en este juego de rompecabezas meditativo y relajante, donde manipulas monumentos y creas caminos en constante evolución para explorar mundos nuevos, surrealistas y misteriosos.",
+      "seller": "ustwo games",
+      "offerType": "BASE_GAME",
+      "url": "https://store.epicgames.com/es-ES/p/monument-valley-1d99d3",
+      "imageWide": "https://cdn1.epicgames.com/spt-assets/e56a7411805046d3b5b7253a6e4e0faa/monument-valley-1gys5.jpg",
+      "imageTall": "https://cdn1.epicgames.com/spt-assets/e56a7411805046d3b5b7253a6e4e0faa/monument-valley-bp09k.jpg",
+      "originalPrice": 7.99,
+      "originalPriceFormatted": "7,99 US$",
+      "currency": "USD",
+      "firstFreeStart": "2025-09-04T15:00:00.000Z",
+      "lastFreeStart": "2025-09-04T15:00:00.000Z",
+      "lastFreeEnd": "2025-09-11T15:00:00.000Z",
+      "timesFree": 1,
+      "periods": [
+        {
+          "startDate": "2025-09-04T15:00:00.000Z",
+          "endDate": "2025-09-11T15:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "1f723b00df58467998c4984ca39915ad",
+      "title": "Them's Fightin' Herds",
+      "description": "Them's Fightin' Herds",
+      "seller": "Gameplay Group International Inc.",
+      "offerType": "BASE_GAME",
+      "url": "https://store.epicgames.com/es-ES/p/thems-fightin-herds",
+      "imageWide": "https://cdn1.epicgames.com/offer/a567c32599bf4d4fb609e424f3691b39/EGS_ThemsFightinHerds_Mane6Inc_S1_2560x1440-da3a940faafe30c602d3966d2c295825",
+      "imageTall": "https://cdn1.epicgames.com/offer/a567c32599bf4d4fb609e424f3691b39/EGS_ThemsFightinHerds_Mane6Inc_S2_1200x1600-9793ee024c43026c5c2b1612c7a487d0",
+      "originalPrice": 19.99,
+      "originalPriceFormatted": "19,99 US$",
+      "currency": "USD",
+      "firstFreeStart": "2022-12-19T16:00:00.000Z",
+      "lastFreeStart": "2025-03-06T16:00:00.000Z",
+      "lastFreeEnd": "2025-03-13T16:00:00.000Z",
+      "timesFree": 2,
+      "periods": [
+        {
+          "startDate": "2025-03-06T16:00:00.000Z",
+          "endDate": "2025-03-13T16:00:00.000Z"
+        },
+        {
+          "startDate": "2022-12-19T16:00:00.000Z",
+          "endDate": "2022-12-20T16:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "8f80897c0b6e4e678fed08da169d44be",
+      "title": "Castlevania Anniversary Collection",
+      "description": "Castlevania Anniversary Collection de Konami busca los orígenes de la histórica franquicia de vampiros.",
+      "seller": "KONAMI",
+      "offerType": "BASE_GAME",
+      "url": "https://store.epicgames.com/es-ES/p/castlevania-anniversary-collection-a61f94",
+      "imageWide": "https://cdn1.epicgames.com/spt-assets/1ff2f74ba0ef4019b6905d8abe268819/castlevania-anniversary-collection-yex6f.jpg",
+      "imageTall": "https://cdn1.epicgames.com/spt-assets/1ff2f74ba0ef4019b6905d8abe268819/castlevania-anniversary-collection-z3ev6.png",
+      "originalPrice": 19.99,
+      "originalPriceFormatted": "19,99 US$",
+      "currency": "USD",
+      "firstFreeStart": "2024-11-14T16:00:00.000Z",
+      "lastFreeStart": "2024-11-14T16:00:00.000Z",
+      "lastFreeEnd": "2024-11-21T16:00:00.000Z",
+      "timesFree": 1,
+      "periods": [
+        {
+          "startDate": "2024-11-14T16:00:00.000Z",
+          "endDate": "2024-11-21T16:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "944b5b5d646d46bc92bc33edfe983d26",
+      "title": "LISA: Definitive Edition",
+      "description": "Explora Olathe y descubre sus retorcidos secretos con LISA: Definitive Edition, que incluye los RPG narrativos originales LISA: The Painful y su secuela, LISA: The Joyful.",
+      "seller": "Serenity Forge",
+      "offerType": "BUNDLE",
+      "url": "https://store.epicgames.com/es-ES/bundles/lisa-the-definitive-edition",
+      "imageWide": "https://cdn2.unrealengine.com/egs-lisathedefinitiveedition-dingalingproductions-bundles-s1-2560x1440-5be18c558828.jpg",
+      "imageTall": "https://cdn1.epicgames.com/offer/ca3a9d16d131478c97fd56c138a6511a/EGS_LISATheDefinitiveEdition_DingalingProductions_Bundles_S2_1200x1600-4a9b4fc6e06e8aff136c1a3cf18292ae",
+      "originalPrice": 24.99,
+      "originalPriceFormatted": "24,99 US$",
+      "currency": "USD",
+      "firstFreeStart": "2024-04-25T15:00:00.000Z",
+      "lastFreeStart": "2024-04-25T15:00:00.000Z",
+      "lastFreeEnd": "2024-05-02T15:00:00.000Z",
+      "timesFree": 1,
+      "periods": [
+        {
+          "startDate": "2024-04-25T15:00:00.000Z",
+          "endDate": "2024-05-02T15:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "921e40c4c69f4d728914ca2a4f0aa407",
+      "title": "Eternal Threads",
+      "description": "Eternal Threads es un juego de rompecabezas narrativo en primera persona de un jugador sobre manipulación temporal, decisiones y consecuencias.",
+      "seller": "Secret Mode Limited",
+      "offerType": "BASE_GAME",
+      "url": "https://store.epicgames.com/es-ES/p/eternal-threads-197169",
+      "imageWide": "https://cdn1.epicgames.com/spt-assets/08813e055af64315b8a55b2e521f4e04/eternal-threads-1vm6i.jpg",
+      "imageTall": "https://cdn1.epicgames.com/spt-assets/08813e055af64315b8a55b2e521f4e04/eternal-threads-1v92y.jpg",
+      "originalPrice": 19.99,
+      "originalPriceFormatted": "19,99 US$",
+      "currency": "USD",
+      "firstFreeStart": "2023-10-19T15:00:00.000Z",
+      "lastFreeStart": "2023-10-19T15:00:00.000Z",
+      "lastFreeEnd": "2023-10-26T15:00:00.000Z",
+      "timesFree": 1,
+      "periods": [
+        {
+          "startDate": "2023-10-19T15:00:00.000Z",
+          "endDate": "2023-10-26T15:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "d3e5b556640144bfa5de2d5d3b283d68",
+      "title": "Model Builder: Complete Edition",
+      "description": "Join the latest trend in simulation games, bring out your creativity and make awesome-looking models with the base game and all available DLCs. Assemble, customize and display your creations, whether you’re a veteran or a novice. Get building, and get creative!",
+      "seller": "Green Man Gaming Publishing",
+      "offerType": "BASE_GAME",
+      "url": "https://store.epicgames.com/es-ES/p/model-builder-complete-edition-f9b456",
+      "imageWide": "https://cdn1.epicgames.com/spt-assets/7472ec268e344e77a85e95976c0ffc6d/model-builder-1vfgr.png",
+      "imageTall": "https://cdn1.epicgames.com/spt-assets/7472ec268e344e77a85e95976c0ffc6d/model-builder-1ca62.png",
+      "originalPrice": 19.99,
+      "originalPriceFormatted": "19,99 US$",
+      "currency": "USD",
+      "firstFreeStart": "2023-09-28T15:00:00.000Z",
+      "lastFreeStart": "2023-09-28T15:00:00.000Z",
+      "lastFreeEnd": "2023-10-05T15:00:00.000Z",
+      "timesFree": 1,
+      "periods": [
+        {
+          "startDate": "2023-09-28T15:00:00.000Z",
+          "endDate": "2023-10-05T15:00:00.000Z"
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "totalUniqueGames": 13,
+    "totalGiveaways": 15,
+    "totalValueUSD": 252.87,
+    "repeatedGames": 2
+  }
+}

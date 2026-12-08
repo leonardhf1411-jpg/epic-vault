@@ -1,0 +1,47 @@
+name: Sincronizar Juegos Gratis de Epic Games
+
+on:
+  schedule:
+    # Corre 4 veces al día. Las 16:10 UTC coinciden con 10 min después del cambio de Epic (16:00 UTC)
+    - cron: '10 4,10,16,22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Consultar Epic Games y actualizar historial
+        env:
+          EPIC_LOCALE: es-ES
+          EPIC_COUNTRY: US
+          # Secretos opcionales para recibir alertas push en tu celular cuando sale un juego nuevo:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_SERVER: ${{ secrets.NTFY_SERVER }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CALLMEBOT_PHONE: ${{ secrets.CALLMEBOT_PHONE }}
+          CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
+        run: node scripts/sync-epic.mjs
+
+      - name: Guardar cambios en data/games.json
+        run: |
+          if git diff --quiet data/games.json; then
+            echo "No hay cambios para guardar."
+            exit 0
+          fi
+          git config user.name "EpicVault Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/games.json
+          git commit -m "chore(data): actualizar juegos gratis de Epic Games"
+          git push

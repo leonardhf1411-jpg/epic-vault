@@ -1,0 +1,15 @@
+{
+  "name": "epic-vault-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "App móvil personal (PWA) con historial automático de juegos gratis de Epic Games sincronizado gratis en GitHub Actions.",
+  "scripts": {
+    "sync": "node scripts/sync-epic.mjs",
+    "seed": "node scripts/seed-history.mjs",
+    "dev": "node scripts/serve-local.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
