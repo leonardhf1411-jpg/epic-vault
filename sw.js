@@ -1,4 +1,4 @@
-const CACHE_NAME = 'epicvault-shell-v4';
+const CACHE_NAME = 'epicvault-shell-v5';
 const DATA_CACHE = 'epicvault-data-v1';
 
 const APP_SHELL = [

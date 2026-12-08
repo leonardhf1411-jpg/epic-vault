@@ -27,6 +27,7 @@ const state = {
   notes: loadJSON(STORAGE_KEYS.notes, {}),
   customGames: loadJSON(STORAGE_KEYS.customGames, []),
   deferredInstallPrompt: null,
+  pendingUpdate: null,
   countdownTimer: null,
   toastTimer: null,
 };
@@ -732,6 +733,19 @@ function renderVault() {
     : 'Sin conexión inicial con data/games.json.';
 
   syncAndroidNotifPanel();
+  syncAndroidUpdatePanel();
+}
+
+function syncAndroidUpdatePanel() {
+  const panel = document.getElementById('android-update-panel');
+  if (!panel || !window.AndroidBridge || typeof window.AndroidBridge.checkForUpdate !== 'function') {
+    return;
+  }
+  panel.classList.remove('hidden');
+  const verPill = document.getElementById('app-version-pill');
+  if (verPill && typeof window.AndroidBridge.getAppVersion === 'function') {
+    verPill.textContent = `v${window.AndroidBridge.getAppVersion()}`;
+  }
 }
 
 function syncAndroidNotifPanel() {
@@ -1113,6 +1127,22 @@ function setupEvents() {
     }
   });
 
+  // In-app Android APK auto-updater buttons
+  document.getElementById('btn-check-update')?.addEventListener('click', () => {
+    if (window.AndroidBridge?.checkForUpdate) {
+      const statusEl = document.getElementById('update-panel-status');
+      if (statusEl) statusEl.textContent = 'Buscando nueva versión en GitHub...';
+      window.AndroidBridge.checkForUpdate(true);
+    }
+  });
+
+  const startApkUpdate = () => {
+    if (!state.pendingUpdate?.downloadUrl || !window.AndroidBridge?.downloadAndInstallUpdate) return;
+    window.AndroidBridge.downloadAndInstallUpdate(state.pendingUpdate.downloadUrl);
+  };
+  document.getElementById('btn-banner-update')?.addEventListener('click', startApkUpdate);
+  document.getElementById('btn-install-update')?.addEventListener('click', startApkUpdate);
+
   // Add manual game modal
   document.getElementById('btn-open-add').addEventListener('click', () => {
     const form = document.getElementById('add-game-form');
@@ -1265,6 +1295,85 @@ function setupNativeAndroidHooks() {
   if (window.AndroidBridge) {
     document.querySelector('.install-guide')?.classList.add('hidden');
     syncAndroidNotifPanel();
+    syncAndroidUpdatePanel();
+
+    window.__onAppUpdateInfo = (info) => {
+      const banner = document.getElementById('update-banner');
+      const statusEl = document.getElementById('update-panel-status');
+      const installBtn = document.getElementById('btn-install-update');
+
+      if (!info?.ok) {
+        if (info?.userInitiated) {
+          if (statusEl) statusEl.textContent = 'No se pudo comprobar actualizaciones (revisa tu internet).';
+          showToast('Error al buscar actualización');
+        }
+        return;
+      }
+
+      if (info.hasUpdate) {
+        state.pendingUpdate = info;
+        const sizeMb = info.sizeBytes ? ` · ${(info.sizeBytes / (1024 * 1024)).toFixed(1)} MB` : '';
+        const titleEl = document.getElementById('update-banner-title');
+        const subEl = document.getElementById('update-banner-sub');
+        if (titleEl) titleEl.textContent = `🚀 Nueva versión v${info.latestVersion} disponible`;
+        if (subEl) subEl.textContent = `Actual: v${info.currentVersion}${sizeMb} · Se actualiza sin perder datos`;
+        banner?.classList.remove('hidden');
+        installBtn?.classList.remove('hidden');
+        if (statusEl) {
+          statusEl.textContent = `Nueva versión v${info.latestVersion} lista para instalar encima de v${info.currentVersion}.`;
+        }
+        if (info.userInitiated) showToast(`¡Versión v${info.latestVersion} disponible!`);
+      } else {
+        banner?.classList.add('hidden');
+        installBtn?.classList.add('hidden');
+        if (statusEl) {
+          statusEl.textContent = `Ya tienes la versión más reciente instalada (v${info.currentVersion}) ✓`;
+        }
+        if (info.userInitiated) showToast(`Ya estás en la última versión (v${info.currentVersion}) ✓`);
+      }
+    };
+
+    window.__onUpdateProgress = (percent, status) => {
+      const banner = document.getElementById('update-banner');
+      const wrap = document.getElementById('update-progress-wrap');
+      const fill = document.getElementById('update-progress-fill');
+      const label = document.getElementById('update-progress-label');
+      const bannerBtn = document.getElementById('btn-banner-update');
+      const panelBtn = document.getElementById('btn-install-update');
+
+      banner?.classList.remove('hidden');
+      wrap?.classList.remove('hidden');
+
+      if (status === 'downloading') {
+        if (fill) fill.style.width = `${percent}%`;
+        if (label) label.textContent = `Descargando actualización... ${percent}%`;
+        if (bannerBtn) {
+          bannerBtn.disabled = true;
+          bannerBtn.textContent = `${percent}%`;
+        }
+        if (panelBtn) panelBtn.disabled = true;
+      } else if (status === 'installing') {
+        if (fill) fill.style.width = '100%';
+        if (label) label.textContent = 'Abriendo instalador de Android...';
+        if (bannerBtn) {
+          bannerBtn.disabled = false;
+          bannerBtn.textContent = 'Instalar';
+        }
+        if (panelBtn) panelBtn.disabled = false;
+      } else {
+        wrap?.classList.add('hidden');
+        if (bannerBtn) {
+          bannerBtn.disabled = false;
+          bannerBtn.textContent = 'Reintentar';
+        }
+        if (panelBtn) panelBtn.disabled = false;
+      }
+    };
+
+    // Comprobar actualizaciones silenciosamente poco después de abrir el APK
+    if (typeof window.AndroidBridge.checkForUpdate === 'function') {
+      setTimeout(() => window.AndroidBridge.checkForUpdate(false), 1500);
+    }
   }
   window.__epicVaultHandleBack = () => {
     const detailOpen = !document.getElementById('detail-modal')?.classList.contains('hidden');

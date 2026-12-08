@@ -36,6 +36,8 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
+import org.json.JSONObject;
+
 import java.io.File;
 import java.io.FileOutputStream;
 import java.nio.charset.StandardCharsets;
@@ -49,6 +51,7 @@ public class MainActivity extends AppCompatActivity {
     private WebView webView;
     private ProgressBar loadingSpinner;
     private ValueCallback<Uri[]> filePathCallback;
+    private AppUpdater appUpdater;
 
     private final ActivityResultLauncher<String> notifPermissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
@@ -77,6 +80,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        appUpdater = new AppUpdater(this);
         FreeGamesWorker.createNotificationChannel(this);
         if (FreeGamesWorker.isEnabled(this)) {
             FreeGamesWorker.schedulePeriodicChecks(this);
@@ -264,6 +268,27 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    @Override
+    protected void onDestroy() {
+        if (appUpdater != null) {
+            appUpdater.shutdown();
+        }
+        super.onDestroy();
+    }
+
+    private void dispatchUpdateInfo(JSONObject info) {
+        if (webView == null || info == null) return;
+        String js = "window.__onAppUpdateInfo && window.__onAppUpdateInfo(" + info.toString() + ");";
+        webView.evaluateJavascript(js, null);
+    }
+
+    private void dispatchUpdateProgress(int percent, String status) {
+        if (webView == null) return;
+        String safeStatus = status != null ? status.replace("'", "") : "";
+        String js = "window.__onUpdateProgress && window.__onUpdateProgress(" + percent + ", '" + safeStatus + "');";
+        webView.evaluateJavascript(js, null);
+    }
+
     private boolean isInternalAppUri(Uri uri) {
         if (uri == null) return false;
         String scheme = uri.getScheme();
@@ -339,6 +364,43 @@ public class MainActivity extends AppCompatActivity {
         @JavascriptInterface
         public void checkNow() {
             runOnUiThread(() -> FreeGamesWorker.triggerImmediateCheck(MainActivity.this, false));
+        }
+
+        @JavascriptInterface
+        public String getAppVersion() {
+            return appUpdater != null ? appUpdater.getInstalledVersionName() : "1.2.0";
+        }
+
+        @JavascriptInterface
+        public void checkForUpdate(boolean userInitiated) {
+            if (appUpdater == null) return;
+            appUpdater.checkForUpdate(userInitiated, new AppUpdater.UpdateCallback() {
+                @Override
+                public void onCheckResult(JSONObject info) {
+                    dispatchUpdateInfo(info);
+                }
+
+                @Override
+                public void onDownloadProgress(int percent, String status) {
+                    dispatchUpdateProgress(percent, status);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void downloadAndInstallUpdate(String downloadUrl) {
+            if (appUpdater == null) return;
+            appUpdater.downloadAndInstall(downloadUrl, new AppUpdater.UpdateCallback() {
+                @Override
+                public void onCheckResult(JSONObject info) {
+                    dispatchUpdateInfo(info);
+                }
+
+                @Override
+                public void onDownloadProgress(int percent, String status) {
+                    dispatchUpdateProgress(percent, status);
+                }
+            });
         }
 
         @JavascriptInterface

@@ -1610,3 +1610,73 @@ body {
   flex-direction: column;
   gap: 8px;
 }
+
+/* In-App APK Update Banner */
+.update-banner {
+  margin: 12px 16px 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(0, 120, 242, 0.25), rgba(16, 185, 129, 0.16));
+  border: 1px solid rgba(28, 166, 255, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.update-banner-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.update-banner-text {
+  min-width: 0;
+}
+
+.update-banner-text strong {
+  display: block;
+  font-size: 0.86rem;
+  color: #ffffff;
+}
+
+.update-banner-text span {
+  display: block;
+  font-size: 0.74rem;
+  color: #c7e2ff;
+}
+
+.btn-update-now {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #0078f2, #10b981);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-update-now:disabled {
+  opacity: 0.65;
+}
+
+.update-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.progress-track.compact {
+  height: 6px;
+  margin-bottom: 0;
+}
+
+.update-progress-label {
+  font-size: 0.72rem;
+  color: #a5f3fc;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

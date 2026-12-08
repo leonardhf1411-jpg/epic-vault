@@ -82,6 +82,10 @@ jobs:
             KS_PASS="$KEYSTORE_PASS"
             K_ALIAS="${KEY_ALIAS:-epicvault}"
             K_PASS="${KEY_PASS:-$KEYSTORE_PASS}"
+            DETECTED_ALIAS=$(keytool -list -keystore "$KEYSTORE_FILE" -storepass "$KS_PASS" | awk -F',' '/PrivateKeyEntry/{print $1; exit}')
+            if [ -n "$DETECTED_ALIAS" ]; then
+              K_ALIAS="$DETECTED_ALIAS"
+            fi
           else
             KS_PASS="epicvault_release_2026"
             K_ALIAS="epicvault"
@@ -124,11 +128,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="v1.1.0"
+          VER=$(sed -n 's/.*versionName "\([^"]*\)".*/\1/p' android/app/build.gradle | head -n 1)
+          TAG="v${VER:-1.2.0}"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" EpicVault.apk --clobber
           else
             gh release create "$TAG" EpicVault.apk \
-              --title "EpicVault v1.1.0 (Notificaciones + 60fps)" \
-              --notes $'APK instalable de **EpicVault v1.1.0** para Android 7.0+.\n\n- **Notificaciones nativas en segundo plano:** revisa Epic Games cada 4 horas (incluso cerrada) y te avisa cuando regalan un juego nuevo, con botón de prueba en **Bóveda**.\n- **Mucho más rápida y fluida:** eliminados bloqueos de GPU/blur en scroll, arranque instantáneo desde caché local y paginación en **Ofertas**.\n- **Ofertas de Epic y Steam + ficha de Steam** integrada.'
+              --title "EpicVault ${TAG} (Auto-actualización + Firma permanente)" \
+              --notes $'APK instalable de **EpicVault '"${TAG}"$'** para Android 7.0+.\n\n- **Auto-actualizador integrado:** al abrir la app revisa GitHub Releases, muestra un banner si hay una versión nueva, descarga el APK con barra de progreso y abre el instalador directamente.\n- **Firma permanente:** todas las próximas versiones se instalarán encima sin desinstalar ni perder tus juegos reclamados.\n- **Notificaciones nativas** cada 4 horas + **Ofertas de Epic y Steam** + **60fps**.'
           fi
