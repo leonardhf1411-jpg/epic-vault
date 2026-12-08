@@ -2,11 +2,15 @@ const STORAGE_KEYS = {
   claimed: 'epicvault_claimed_v1',
   notes: 'epicvault_notes_v1',
   customGames: 'epicvault_custom_games_v1',
+  cachedData: 'epicvault_cached_data_v2',
 };
 
+const DEALS_PAGE_SIZE = 15;
+
 const state = {
-  data: null,
+  data: loadJSON(STORAGE_KEYS.cachedData, null),
   activeTab: 'today',
+  dirtyTabs: new Set(['today', 'deals', 'upcoming', 'history', 'vault']),
   // History filters
   filterStatus: 'all',
   filterYear: 'all',
@@ -17,6 +21,7 @@ const state = {
   dealsFilter: 'all',
   dealsSort: 'featured',
   dealsSearch: '',
+  dealsLimit: DEALS_PAGE_SIZE,
   // User local state
   claimed: loadJSON(STORAGE_KEYS.claimed, {}),
   notes: loadJSON(STORAGE_KEYS.notes, {}),
@@ -41,6 +46,14 @@ function saveJSON(key, value) {
   } catch (err) {
     console.warn('No se pudo guardar en localStorage:', err);
   }
+}
+
+function debounce(fn, wait = 120) {
+  let t;
+  return (...args) => {
+    clearTimeout(t);
+    t = setTimeout(() => fn(...args), wait);
+  };
 }
 
 function escapeHTML(str = '') {
@@ -71,6 +84,37 @@ function isClaimed(game) {
   return Boolean(state.claimed[gameKey(game)]);
 }
 
+function markAllDirty() {
+  state.dirtyTabs.add('today');
+  state.dirtyTabs.add('deals');
+  state.dirtyTabs.add('upcoming');
+  state.dirtyTabs.add('history');
+  state.dirtyTabs.add('vault');
+}
+
+function renderActiveTab(force = false) {
+  const tab = state.activeTab;
+  if (!force && !state.dirtyTabs.has(tab)) return;
+  state.dirtyTabs.delete(tab);
+
+  if (tab === 'today') renderToday();
+  else if (tab === 'deals') renderDeals();
+  else if (tab === 'upcoming') renderUpcoming();
+  else if (tab === 'history') renderHistory();
+  else if (tab === 'vault') renderVault();
+}
+
+function updateHeaderAndBadges() {
+  const subtitle = document.getElementById('sync-subtitle');
+  subtitle.textContent = state.data?.lastSync
+    ? `Sync: ${formatDateTime(state.data.lastSync)}`
+    : 'Actualizando...';
+
+  const current = state.data?.current || [];
+  const hasUnclaimedToday = current.some((g) => !isClaimed(g));
+  document.getElementById('nav-dot-today')?.classList.toggle('hidden', !hasUnclaimedToday);
+}
+
 function toggleClaimed(game) {
   const key = gameKey(game);
   if (state.claimed[key]) {
@@ -81,7 +125,11 @@ function toggleClaimed(game) {
     showToast(`✓ Marcado como reclamado: ${game.title}`);
   }
   saveJSON(STORAGE_KEYS.claimed, state.claimed);
-  renderAll();
+  state.dirtyTabs.add('today');
+  state.dirtyTabs.add('history');
+  state.dirtyTabs.add('vault');
+  updateHeaderAndBadges();
+  renderActiveTab(true);
 }
 
 function formatUSD(amount) {
@@ -93,27 +141,31 @@ function formatNumber(num) {
   return new Intl.NumberFormat('es').format(Number(num || 0));
 }
 
+const shortDateFmt = new Intl.DateTimeFormat('es', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+});
+
+const dateTimeFmt = new Intl.DateTimeFormat('es', {
+  day: 'numeric',
+  month: 'short',
+  hour: '2-digit',
+  minute: '2-digit',
+});
+
 function formatShortDate(iso) {
   if (!iso) return '—';
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return '—';
-  return new Intl.DateTimeFormat('es', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  }).format(date);
+  return shortDateFmt.format(date);
 }
 
 function formatDateTime(iso) {
   if (!iso) return 'Sin sincronizar';
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return 'Sin sincronizar';
-  return new Intl.DateTimeFormat('es', {
-    day: 'numeric',
-    month: 'short',
-    hour: '2-digit',
-    minute: '2-digit',
-  }).format(date);
+  return dateTimeFmt.format(date);
 }
 
 function formatCountdown(targetIso, prefix) {
@@ -139,12 +191,13 @@ function getMonogram(title = '?') {
   return title.slice(0, 2).toUpperCase() || 'EG';
 }
 
-function renderCoverMarkup(game, small = false) {
+function renderCoverMarkup(game, small = false, eager = false) {
   const src = game.imageWide || game.image || game.imageTall || game.steam?.headerImage;
   const fallback = game.thumb || game.imageTall || '';
   if (src) {
     const fbAttr = fallback && fallback !== src ? ` data-fallback="${escapeHTML(safeUrl(fallback))}"` : '';
-    return `<img src="${escapeHTML(safeUrl(src))}"${fbAttr} alt="${escapeHTML(game.title)}" loading="lazy" />`;
+    const loadAttr = eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+    return `<img src="${escapeHTML(safeUrl(src))}"${fbAttr} alt="${escapeHTML(game.title)}" ${loadAttr} decoding="async" />`;
   }
   return `
     <div class="cover-fallback ${small ? 'sm' : ''}">
@@ -195,7 +248,6 @@ function renderSteamStrip(steam) {
 function renderToday() {
   const listEl = document.getElementById('today-list');
   const badgeEl = document.getElementById('today-count-badge');
-  const navDot = document.getElementById('nav-dot-today');
   const previewWrap = document.getElementById('today-upcoming-preview');
   const previewCard = document.getElementById('today-upcoming-card');
   const dealsPreviewWrap = document.getElementById('today-deals-preview');
@@ -203,9 +255,6 @@ function renderToday() {
 
   const current = state.data?.current || [];
   badgeEl.textContent = String(current.length);
-
-  const hasUnclaimedToday = current.some((g) => !isClaimed(g));
-  navDot.classList.toggle('hidden', !hasUnclaimedToday);
 
   if (!current.length) {
     listEl.innerHTML = `
@@ -216,7 +265,7 @@ function renderToday() {
     `;
   } else {
     listEl.innerHTML = current
-      .map((game) => {
+      .map((game, idx) => {
         const claimed = isClaimed(game);
         const key = escapeHTML(gameKey(game));
         const desc = game.steam?.shortDescription || game.description || 'Disponible gratis por tiempo limitado en Epic Games Store.';
@@ -228,7 +277,7 @@ function renderToday() {
         return `
           <article class="hero-card ${claimed ? 'claimed' : ''}">
             <div class="card-media" data-open-detail="${key}">
-              ${renderCoverMarkup(game)}
+              ${renderCoverMarkup(game, false, idx === 0)}
               <div class="media-badges">
                 <span class="badge free">Gratis ahora</span>
                 ${claimed ? '<span class="badge claimed-tag">✓ Reclamado</span>' : ''}
@@ -351,7 +400,10 @@ function renderDeals() {
     return;
   }
 
-  listEl.innerHTML = filtered
+  const visible = filtered.slice(0, state.dealsLimit);
+  const remaining = filtered.length - visible.length;
+
+  const cardsHtml = visible
     .map((deal) => {
       const storeClass = deal.store === 'steam' ? 'store-steam' : 'store-epic';
       const metaClass = deal.metacritic >= 75 ? 'meta-high' : 'meta-mid';
@@ -411,6 +463,13 @@ function renderDeals() {
       `;
     })
     .join('');
+
+  const loadMoreHtml =
+    remaining > 0
+      ? `<button type="button" class="btn-secondary load-more-btn" data-load-more-deals="true">Mostrar más ofertas (${remaining} restantes)</button>`
+      : '';
+
+  listEl.innerHTML = cardsHtml + loadMoreHtml;
 }
 
 function renderUpcoming() {
@@ -671,6 +730,21 @@ function renderVault() {
   cloudEl.textContent = state.data?.lastSync
     ? `Última actualización automática: ${formatDateTime(state.data.lastSync)} (Epic + Steam).`
     : 'Sin conexión inicial con data/games.json.';
+
+  syncAndroidNotifPanel();
+}
+
+function syncAndroidNotifPanel() {
+  const panel = document.getElementById('android-notif-panel');
+  if (!panel || !window.AndroidBridge || typeof window.AndroidBridge.isNotificationsEnabled !== 'function') {
+    return;
+  }
+  panel.classList.remove('hidden');
+  const enabled = Boolean(window.AndroidBridge.isNotificationsEnabled());
+  const toggle = document.getElementById('toggle-android-notifs');
+  const label = document.getElementById('notif-status-label');
+  if (toggle) toggle.checked = enabled;
+  if (label) label.textContent = enabled ? 'Activas' : 'Pausadas';
 }
 
 function findGameByKey(key) {
@@ -785,7 +859,8 @@ function openDetailModal(key) {
       delete state.notes[key];
     }
     saveJSON(STORAGE_KEYS.notes, state.notes);
-    renderHistory();
+    state.dirtyTabs.add('history');
+    if (state.activeTab === 'history') renderHistory();
     showToast('Nota guardada');
   });
 
@@ -804,7 +879,9 @@ function openDetailModal(key) {
       saveJSON(STORAGE_KEYS.claimed, state.claimed);
       saveJSON(STORAGE_KEYS.notes, state.notes);
       closeModal('detail-modal');
-      renderAll();
+      markAllDirty();
+      updateHeaderAndBadges();
+      renderActiveTab(true);
       showToast('Registro manual eliminado');
     });
   }
@@ -815,27 +892,19 @@ function closeModal(id) {
 }
 
 function updateCountdowns() {
-  document.querySelectorAll('[data-countdown]').forEach((el) => {
+  if (document.hidden) return;
+  document.querySelectorAll('.tab-view.active [data-countdown]').forEach((el) => {
     const target = el.getAttribute('data-countdown');
     const prefix = el.getAttribute('data-prefix') || '';
     el.textContent = formatCountdown(target, prefix);
   });
 }
 
-function renderAll() {
-  const subtitle = document.getElementById('sync-subtitle');
-  subtitle.textContent = state.data?.lastSync
-    ? `Sync: ${formatDateTime(state.data.lastSync)}`
-    : 'Modo sin conexión';
-
-  renderToday();
-  renderDeals();
-  renderUpcoming();
-  renderHistory();
-  renderVault();
-}
-
 function switchTab(tabName) {
+  if (state.activeTab === tabName) {
+    window.scrollTo(0, 0);
+    return;
+  }
   state.activeTab = tabName;
   document.querySelectorAll('.tab-view').forEach((v) => {
     v.classList.toggle('active', v.id === `view-${tabName}`);
@@ -843,7 +912,8 @@ function switchTab(tabName) {
   document.querySelectorAll('.nav-item').forEach((b) => {
     b.classList.toggle('active', b.dataset.tab === tabName);
   });
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  renderActiveTab(false);
+  window.scrollTo(0, 0);
 }
 
 function showToast(msg) {
@@ -851,33 +921,46 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.remove('hidden');
   clearTimeout(state.toastTimer);
-  state.toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+  state.toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
 }
 
 async function fetchData(bustCache = false) {
   const refreshBtn = document.getElementById('btn-refresh');
-  refreshBtn.classList.add('spinning');
+  if (bustCache) refreshBtn.classList.add('spinning');
   try {
     const url = bustCache ? `./data/games.json?t=${Date.now()}` : './data/games.json';
     const res = await fetch(url, { cache: bustCache ? 'no-store' : 'default' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    state.data = await res.json();
-    renderAll();
+    const fresh = await res.json();
+
+    const prevSync = state.data?.lastSync;
+    const prevCount = (state.data?.deals?.length || 0) + (state.data?.history?.length || 0);
+    const nextCount = (fresh.deals?.length || 0) + (fresh.history?.length || 0);
+
+    state.data = fresh;
+    saveJSON(STORAGE_KEYS.cachedData, fresh);
+
+    if (bustCache || !prevSync || prevSync !== fresh.lastSync || prevCount !== nextCount) {
+      markAllDirty();
+      updateHeaderAndBadges();
+      renderActiveTab(true);
+    }
     if (bustCache) showToast('Catálogo y ofertas actualizados');
   } catch (err) {
     console.error('Error cargando data/games.json:', err);
-    showToast('No se pudo actualizar (usando datos locales)');
+    if (bustCache) showToast('No se pudo actualizar (usando caché)');
     if (!state.data) {
       state.data = { current: [], upcoming: [], deals: [], history: [], lastSync: null };
-      renderAll();
+      markAllDirty();
+      updateHeaderAndBadges();
+      renderActiveTab(true);
     }
   } finally {
-    setTimeout(() => refreshBtn.classList.remove('spinning'), 350);
+    if (bustCache) setTimeout(() => refreshBtn.classList.remove('spinning'), 300);
   }
 }
 
 function setupEvents() {
-  // Fallback automático para imágenes que fallen en ofertas
   document.addEventListener(
     'error',
     (e) => {
@@ -892,13 +975,18 @@ function setupEvents() {
     true
   );
 
-  // Bottom nav
   document.querySelectorAll('.nav-item').forEach((btn) => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
 
-  // Delegated clicks inside main
   document.getElementById('main-content').addEventListener('click', (e) => {
+    const loadMoreBtn = e.target.closest('[data-load-more-deals]');
+    if (loadMoreBtn) {
+      state.dealsLimit += DEALS_PAGE_SIZE;
+      renderDeals();
+      return;
+    }
+
     const gotoEl = e.target.closest('[data-goto]');
     if (gotoEl) {
       switchTab(gotoEl.dataset.goto);
@@ -919,7 +1007,6 @@ function setupEvents() {
     }
   });
 
-  // Refresh button
   document.getElementById('btn-refresh').addEventListener('click', () => fetchData(true));
 
   // Deals filters
@@ -927,20 +1014,26 @@ function setupEvents() {
     const btn = e.target.closest('.seg-btn');
     if (!btn) return;
     state.dealsStore = btn.dataset.store;
+    state.dealsLimit = DEALS_PAGE_SIZE;
     document.querySelectorAll('#deals-store-segment .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
     renderDeals();
   });
 
   const dealsSearchInput = document.getElementById('deals-search');
   const clearDealsBtn = document.getElementById('btn-clear-deals-search');
-  dealsSearchInput.addEventListener('input', () => {
+  const onDealsSearch = debounce(() => {
     state.dealsSearch = dealsSearchInput.value;
-    clearDealsBtn.classList.toggle('hidden', !state.dealsSearch);
+    state.dealsLimit = DEALS_PAGE_SIZE;
     renderDeals();
+  }, 120);
+  dealsSearchInput.addEventListener('input', () => {
+    clearDealsBtn.classList.toggle('hidden', !dealsSearchInput.value);
+    onDealsSearch();
   });
   clearDealsBtn.addEventListener('click', () => {
     dealsSearchInput.value = '';
     state.dealsSearch = '';
+    state.dealsLimit = DEALS_PAGE_SIZE;
     clearDealsBtn.classList.add('hidden');
     renderDeals();
   });
@@ -949,22 +1042,27 @@ function setupEvents() {
     const chip = e.target.closest('.chip');
     if (!chip) return;
     state.dealsFilter = chip.dataset.dealFilter;
+    state.dealsLimit = DEALS_PAGE_SIZE;
     document.querySelectorAll('#deals-chips .chip').forEach((c) => c.classList.toggle('active', c === chip));
     renderDeals();
   });
 
   document.getElementById('deals-sort').addEventListener('change', (e) => {
     state.dealsSort = e.target.value;
+    state.dealsLimit = DEALS_PAGE_SIZE;
     renderDeals();
   });
 
   // History search & filters
   const searchInput = document.getElementById('history-search');
   const clearBtn = document.getElementById('btn-clear-search');
-  searchInput.addEventListener('input', () => {
+  const onHistorySearch = debounce(() => {
     state.searchQuery = searchInput.value;
-    clearBtn.classList.toggle('hidden', !state.searchQuery);
     renderHistory();
+  }, 120);
+  searchInput.addEventListener('input', () => {
+    clearBtn.classList.toggle('hidden', !searchInput.value);
+    onHistorySearch();
   });
   clearBtn.addEventListener('click', () => {
     searchInput.value = '';
@@ -989,6 +1087,30 @@ function setupEvents() {
   document.getElementById('history-sort').addEventListener('change', (e) => {
     state.sortBy = e.target.value;
     renderHistory();
+  });
+
+  // Android native notification controls
+  document.getElementById('toggle-android-notifs')?.addEventListener('change', (e) => {
+    const enabled = e.target.checked;
+    if (window.AndroidBridge?.setNotificationsEnabled) {
+      window.AndroidBridge.setNotificationsEnabled(enabled);
+      document.getElementById('notif-status-label').textContent = enabled ? 'Activas' : 'Pausadas';
+      showToast(enabled ? '🔔 Notificaciones activadas (cada 4h)' : 'Notificaciones pausadas');
+    }
+  });
+
+  document.getElementById('btn-test-notif')?.addEventListener('click', () => {
+    if (window.AndroidBridge?.sendTestNotification) {
+      window.AndroidBridge.sendTestNotification();
+      showToast('Enviando notificación de prueba...');
+    }
+  });
+
+  document.getElementById('btn-check-notif')?.addEventListener('click', () => {
+    if (window.AndroidBridge?.checkNow) {
+      window.AndroidBridge.checkNow();
+      showToast('Revisando juegos gratis en segundo plano...');
+    }
   });
 
   // Add manual game modal
@@ -1046,11 +1168,12 @@ function setupEvents() {
     }
 
     closeModal('add-modal');
-    renderAll();
+    markAllDirty();
+    updateHeaderAndBadges();
+    renderActiveTab(true);
     showToast(`✓ "${title}" guardado en tu historial`);
   });
 
-  // Modal close handlers
   document.querySelectorAll('[data-close-modal]').forEach((btn) => {
     btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
   });
@@ -1110,7 +1233,9 @@ function setupEvents() {
         }
         saveJSON(STORAGE_KEYS.customGames, state.customGames);
       }
-      renderAll();
+      markAllDirty();
+      updateHeaderAndBadges();
+      renderActiveTab(true);
       showToast('✓ Respaldo importado correctamente');
     } catch {
       showToast('Archivo de respaldo inválido');
@@ -1119,7 +1244,6 @@ function setupEvents() {
     }
   });
 
-  // PWA Install Prompt
   const installBtn = document.getElementById('btn-install');
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
@@ -1140,6 +1264,7 @@ function setupEvents() {
 function setupNativeAndroidHooks() {
   if (window.AndroidBridge) {
     document.querySelector('.install-guide')?.classList.add('hidden');
+    syncAndroidNotifPanel();
   }
   window.__epicVaultHandleBack = () => {
     const detailOpen = !document.getElementById('detail-modal')?.classList.contains('hidden');
@@ -1171,5 +1296,11 @@ function registerServiceWorker() {
 setupEvents();
 setupNativeAndroidHooks();
 registerServiceWorker();
+
+// Pintado instantáneo desde caché local si existe (cero espera de red al abrir!)
+if (state.data) {
+  updateHeaderAndBadges();
+  renderActiveTab(true);
+}
 fetchData(false);
 state.countdownTimer = setInterval(updateCountdowns, 1000);

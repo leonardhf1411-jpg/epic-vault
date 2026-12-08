@@ -234,6 +234,22 @@
           <div id="year-chart" class="year-chart"></div>
         </div>
 
+        <!-- Panel de notificaciones nativas (solo visible dentro del APK Android) -->
+        <div id="android-notif-panel" class="panel-card notif-card hidden">
+          <div class="panel-row">
+            <h3>🔔 Notificaciones en Android</h3>
+            <label class="toggle-switch">
+              <input id="toggle-android-notifs" type="checkbox" checked />
+              <span id="notif-status-label">Activas</span>
+            </label>
+          </div>
+          <p class="panel-hint">La app revisa Epic Games automáticamente cada 4 horas en segundo plano (incluso cerrada) y te avisa cuando regalan un juego nuevo.</p>
+          <div class="btn-row">
+            <button id="btn-test-notif" class="btn-primary" type="button">Probar alerta</button>
+            <button id="btn-check-notif" class="btn-secondary" type="button">Revisar ahora</button>
+          </div>
+        </div>
+
         <div class="panel-card">
           <h3>Respaldo de tu colección</h3>
           <p class="panel-hint">Tus juegos marcados como reclamados, notas y registros manuales se guardan en este celular. Exporta una copia cuando quieras cambiar de dispositivo.</p>

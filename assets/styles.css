@@ -44,10 +44,8 @@ body {
 
 body {
   min-height: 100dvh;
-  background-image:
-    radial-gradient(circle at 20% 0%, rgba(0, 120, 242, 0.14), transparent 45%),
-    radial-gradient(circle at 85% 15%, rgba(139, 92, 246, 0.1), transparent 40%);
-  background-attachment: fixed;
+  background-color: var(--bg);
+  background-image: linear-gradient(180deg, #0d1424 0%, #080b11 320px, #080b11 100%);
 }
 
 .hidden {
@@ -83,9 +81,7 @@ body {
   justify-content: space-between;
   gap: 12px;
   padding: calc(12px + var(--safe-top)) 16px 12px;
-  background: rgba(8, 11, 17, 0.82);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: #0b0f18;
   border-bottom: 1px solid var(--border);
 }
 
@@ -180,7 +176,6 @@ body {
 
 .tab-view {
   display: none;
-  animation: fadeIn 0.2s ease;
 }
 
 .tab-view.active {
@@ -389,7 +384,6 @@ body {
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  backdrop-filter: blur(8px);
 }
 
 .badge.free {
@@ -431,13 +425,12 @@ body {
   gap: 6px;
   padding: 5px 10px;
   border-radius: 10px;
-  background: rgba(8, 11, 17, 0.78);
+  background: rgba(8, 11, 17, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 0.76rem;
   font-weight: 700;
   color: #e2ecff;
   font-variant-numeric: tabular-nums;
-  backdrop-filter: blur(8px);
 }
 
 .price-pill {
@@ -1069,9 +1062,7 @@ body {
   max-width: 540px;
   height: calc(var(--nav-height) + var(--safe-bottom));
   padding-bottom: var(--safe-bottom);
-  background: rgba(11, 14, 20, 0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: #0b0f18;
   border-top: 1px solid var(--border);
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -1135,8 +1126,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(4, 6, 10, 0.76);
-  backdrop-filter: blur(6px);
+  background: rgba(4, 6, 10, 0.82);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -1408,6 +1398,34 @@ body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  content-visibility: auto;
+  contain-intrinsic-size: 270px;
+}
+
+.load-more-btn {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.notif-card {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), var(--surface));
+}
+
+.toggle-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.toggle-switch input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--emerald);
 }
 
 .deal-media {

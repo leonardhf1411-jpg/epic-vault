@@ -1,10 +1,13 @@
 package com.epicvault.app;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Message;
 import android.view.Gravity;
@@ -25,6 +28,7 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -46,6 +50,14 @@ public class MainActivity extends AppCompatActivity {
     private ProgressBar loadingSpinner;
     private ValueCallback<Uri[]> filePathCallback;
 
+    private final ActivityResultLauncher<String> notifPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                if (granted) {
+                    FreeGamesWorker.schedulePeriodicChecks(this);
+                    Toast.makeText(this, "Notificaciones de juegos gratis activadas", Toast.LENGTH_SHORT).show();
+                }
+            });
+
     private final ActivityResultLauncher<Intent> fileChooserLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
                 if (filePathCallback == null) return;
@@ -64,6 +76,12 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        FreeGamesWorker.createNotificationChannel(this);
+        if (FreeGamesWorker.isEnabled(this)) {
+            FreeGamesWorker.schedulePeriodicChecks(this);
+        }
+        requestNotificationPermissionIfNeeded();
 
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         getWindow().setStatusBarColor(Color.parseColor("#080B11"));
@@ -87,6 +105,7 @@ public class MainActivity extends AppCompatActivity {
         webView = new WebView(this);
         webView.setBackgroundColor(Color.parseColor("#080B11"));
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
 
         loadingSpinner = new ProgressBar(this);
         FrameLayout.LayoutParams spinnerParams = new FrameLayout.LayoutParams(
@@ -128,6 +147,11 @@ public class MainActivity extends AppCompatActivity {
             }
 
             @Override
+            public void onPageCommitVisible(WebView view, String url) {
+                loadingSpinner.setVisibility(View.GONE);
+            }
+
+            @Override
             public void onPageFinished(WebView view, String url) {
                 loadingSpinner.setVisibility(View.GONE);
             }
@@ -142,6 +166,13 @@ public class MainActivity extends AppCompatActivity {
         });
 
         webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onProgressChanged(WebView view, int newProgress) {
+                if (newProgress >= 45 && loadingSpinner.getVisibility() == View.VISIBLE) {
+                    loadingSpinner.setVisibility(View.GONE);
+                }
+            }
+
             @Override
             public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, Message resultMsg) {
                 WebView.HitTestResult hit = view.getHitTestResult();
@@ -216,6 +247,15 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    private void requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+                notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+            }
+        }
+    }
+
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
@@ -266,6 +306,39 @@ public class MainActivity extends AppCompatActivity {
                 loadingSpinner.setVisibility(View.VISIBLE);
                 webView.loadUrl(APP_URL);
             });
+        }
+
+        @JavascriptInterface
+        public boolean isNotificationsEnabled() {
+            return FreeGamesWorker.isEnabled(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void setNotificationsEnabled(boolean enabled) {
+            runOnUiThread(() -> {
+                FreeGamesWorker.setEnabled(MainActivity.this, enabled);
+                if (enabled) {
+                    requestNotificationPermissionIfNeeded();
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void sendTestNotification() {
+            runOnUiThread(() -> {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                        && ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.POST_NOTIFICATIONS)
+                        != PackageManager.PERMISSION_GRANTED) {
+                    notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+                    return;
+                }
+                FreeGamesWorker.triggerImmediateCheck(MainActivity.this, true);
+            });
+        }
+
+        @JavascriptInterface
+        public void checkNow() {
+            runOnUiThread(() -> FreeGamesWorker.triggerImmediateCheck(MainActivity.this, false));
         }
 
         @JavascriptInterface

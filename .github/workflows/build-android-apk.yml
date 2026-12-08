@@ -124,11 +124,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="v1.0.0"
+          TAG="v1.1.0"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" EpicVault.apk --clobber
           else
             gh release create "$TAG" EpicVault.apk \
-              --title "EpicVault v1.0.0 (Android APK)" \
-              --notes $'APK instalable de **EpicVault** para Android 7.0+.\n\n- Se conecta automáticamente a tu app en la nube para mantener al día los juegos gratis de Epic Games y tu historial.\n- Abre los enlaces de Epic Games Store directamente en tu navegador.\n- Guarda tus juegos reclamados, notas y registros manuales en tu teléfono.'
+              --title "EpicVault v1.1.0 (Notificaciones + 60fps)" \
+              --notes $'APK instalable de **EpicVault v1.1.0** para Android 7.0+.\n\n- **Notificaciones nativas en segundo plano:** revisa Epic Games cada 4 horas (incluso cerrada) y te avisa cuando regalan un juego nuevo, con botón de prueba en **Bóveda**.\n- **Mucho más rápida y fluida:** eliminados bloqueos de GPU/blur en scroll, arranque instantáneo desde caché local y paginación en **Ofertas**.\n- **Ofertas de Epic y Steam + ficha de Steam** integrada.'
           fi
