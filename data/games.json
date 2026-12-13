@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "lastSync": "2026-12-12T08:10:32.208Z",
+  "lastSync": "2026-12-13T01:57:33.916Z",
   "locale": "es-ES",
   "country": "US",
   "current": [
@@ -57,7 +57,7 @@
       "steamUrl": "https://store.steampowered.com/app/996580/",
       "steamRatingPercent": 91,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 9319,
+      "steamRatingCount": 9328,
       "metacritic": 75,
       "expiresAt": "2026-12-17T18:00:00.000Z"
     },
@@ -161,7 +161,7 @@
       "steamUrl": "https://store.steampowered.com/app/315210/",
       "steamRatingPercent": 62,
       "steamRatingText": "Variadas",
-      "steamRatingCount": 7851,
+      "steamRatingCount": 7853,
       "metacritic": 63,
       "expiresAt": null
     },
@@ -246,27 +246,6 @@
       "expiresAt": null
     },
     {
-      "id": "steam-feat-2288340",
-      "store": "steam",
-      "storeName": "Steam",
-      "title": "ACE COMBAT 8: WINGS OF THEVE",
-      "salePrice": 48.99,
-      "normalPrice": 69.99,
-      "discountPercent": 30,
-      "dealRating": 9.5,
-      "featured": true,
-      "url": "https://store.steampowered.com/app/2288340/",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/3bd993fa9f94ebd60c1b05dd61a4315cde829830/capsule_616x353.jpg?t=1796699261",
-      "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/f72b0d0ef7d7beed96998f1ac0bdfb788a01845f/capsule_184x69.jpg?t=1796699261",
-      "steamAppId": "2288340",
-      "steamUrl": "https://store.steampowered.com/app/2288340/",
-      "steamRatingPercent": null,
-      "steamRatingText": null,
-      "steamRatingCount": null,
-      "metacritic": null,
-      "expiresAt": "2026-12-17T18:00:00.000Z"
-    },
-    {
       "id": "steam-feat-3156770",
       "store": "steam",
       "storeName": "Steam",
@@ -288,6 +267,27 @@
       "expiresAt": "2026-12-17T01:00:00.000Z"
     },
     {
+      "id": "steam-feat-2288340",
+      "store": "steam",
+      "storeName": "Steam",
+      "title": "ACE COMBAT 8: WINGS OF THEVE",
+      "salePrice": 48.99,
+      "normalPrice": 69.99,
+      "discountPercent": 30,
+      "dealRating": 9.5,
+      "featured": true,
+      "url": "https://store.steampowered.com/app/2288340/",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/3bd993fa9f94ebd60c1b05dd61a4315cde829830/capsule_616x353.jpg?t=1796699261",
+      "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/f72b0d0ef7d7beed96998f1ac0bdfb788a01845f/capsule_184x69.jpg?t=1796699261",
+      "steamAppId": "2288340",
+      "steamUrl": "https://store.steampowered.com/app/2288340/",
+      "steamRatingPercent": null,
+      "steamRatingText": null,
+      "steamRatingCount": null,
+      "metacritic": null,
+      "expiresAt": "2026-12-17T18:00:00.000Z"
+    },
+    {
       "id": "steam-O%2BSZ%2FWxXnuj0dNBuB1ytb2ytFK8WOK%2FfmZWTYDPjTF4%3D",
       "store": "steam",
       "storeName": "Steam",
@@ -304,7 +304,7 @@
       "steamUrl": "https://store.steampowered.com/app/8850/",
       "steamRatingPercent": 86,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 5980,
+      "steamRatingCount": 5981,
       "metacritic": 88,
       "expiresAt": null
     },
@@ -406,7 +406,7 @@
       "steamUrl": "https://store.steampowered.com/app/1693980/",
       "steamRatingPercent": 89,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 33462,
+      "steamRatingCount": 33466,
       "metacritic": 87,
       "expiresAt": null
     },
@@ -427,7 +427,7 @@
       "steamUrl": "https://store.steampowered.com/app/48000/",
       "steamRatingPercent": 91,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 13253,
+      "steamRatingCount": 13255,
       "metacritic": 88,
       "expiresAt": null
     },
@@ -468,7 +468,7 @@
       "steamUrl": "https://store.steampowered.com/app/6850/",
       "steamRatingPercent": 78,
       "steamRatingText": "Mayormente positivas",
-      "steamRatingCount": 1886,
+      "steamRatingCount": 1885,
       "metacritic": 87,
       "expiresAt": null
     },
@@ -510,7 +510,7 @@
       "steamUrl": "https://store.steampowered.com/app/304430/",
       "steamRatingPercent": 96,
       "steamRatingText": "Extremadamente positivas",
-      "steamRatingCount": 24739,
+      "steamRatingCount": 24740,
       "metacritic": 87,
       "expiresAt": null
     },
@@ -592,7 +592,7 @@
       "steamUrl": "https://store.steampowered.com/app/204450/",
       "steamRatingPercent": 94,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 10336,
+      "steamRatingCount": 10342,
       "metacritic": 79,
       "expiresAt": null
     },
@@ -612,7 +612,7 @@
       "steamUrl": "https://store.steampowered.com/app/990080/",
       "steamRatingPercent": 91,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 145818,
+      "steamRatingCount": 145834,
       "metacritic": 83,
       "expiresAt": null
     },
@@ -714,9 +714,9 @@
       "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/626660/capsule_231x87.jpg?t=1587728311",
       "steamAppId": "626660",
       "steamUrl": "https://store.steampowered.com/app/626660/",
-      "steamRatingPercent": 89,
+      "steamRatingPercent": 90,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 232,
+      "steamRatingCount": 231,
       "metacritic": 75,
       "expiresAt": null
     },
@@ -838,7 +838,7 @@
       "steamUrl": "https://store.steampowered.com/app/2208920/",
       "steamRatingPercent": 68,
       "steamRatingText": "Variadas",
-      "steamRatingCount": 15676,
+      "steamRatingCount": 15688,
       "metacritic": 82,
       "expiresAt": null
     },
@@ -880,7 +880,7 @@
       "steamUrl": "https://store.steampowered.com/app/1087760/",
       "steamRatingPercent": 85,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 1982,
+      "steamRatingCount": 1983,
       "metacritic": 68,
       "expiresAt": null
     },
@@ -900,7 +900,7 @@
       "steamUrl": "https://store.steampowered.com/app/1282100/",
       "steamRatingPercent": 85,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 27652,
+      "steamRatingCount": 27659,
       "metacritic": 80,
       "expiresAt": null
     },
@@ -920,7 +920,7 @@
       "steamUrl": "https://store.steampowered.com/app/1222700/",
       "steamRatingPercent": 88,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 26549,
+      "steamRatingCount": 26550,
       "metacritic": 78,
       "expiresAt": null
     },
@@ -961,7 +961,7 @@
       "steamUrl": "https://store.steampowered.com/app/990630/",
       "steamRatingPercent": 97,
       "steamRatingText": "Extremadamente positivas",
-      "steamRatingCount": 6054,
+      "steamRatingCount": 6056,
       "metacritic": 80,
       "expiresAt": null
     },
@@ -982,7 +982,7 @@
       "steamUrl": "https://store.steampowered.com/app/1282100/",
       "steamRatingPercent": 85,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 27652,
+      "steamRatingCount": 27659,
       "metacritic": 80,
       "expiresAt": null
     },
@@ -1087,7 +1087,7 @@
       "steamUrl": "https://store.steampowered.com/app/1158890/",
       "steamRatingPercent": 81,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 1962,
+      "steamRatingCount": 1964,
       "metacritic": 71,
       "expiresAt": null
     },
@@ -1107,7 +1107,7 @@
       "steamUrl": "https://store.steampowered.com/app/244160/",
       "steamRatingPercent": 87,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 7850,
+      "steamRatingCount": 7851,
       "metacritic": 86,
       "expiresAt": null
     },
@@ -1127,7 +1127,7 @@
       "steamUrl": "https://store.steampowered.com/app/2103680/",
       "steamRatingPercent": 96,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 258,
+      "steamRatingCount": 257,
       "metacritic": 84,
       "expiresAt": null
     },
@@ -1187,7 +1187,7 @@
       "steamUrl": "https://store.steampowered.com/app/475550/",
       "steamRatingPercent": 81,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 3163,
+      "steamRatingCount": 3162,
       "metacritic": 75,
       "expiresAt": null
     },
@@ -1207,7 +1207,7 @@
       "steamUrl": "https://store.steampowered.com/app/1939970/",
       "steamRatingPercent": 81,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 3402,
+      "steamRatingCount": 3404,
       "metacritic": 75,
       "expiresAt": null
     },
@@ -1247,7 +1247,7 @@
       "steamUrl": "https://store.steampowered.com/app/1681430/",
       "steamRatingPercent": 86,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 15760,
+      "steamRatingCount": 15763,
       "metacritic": 76,
       "expiresAt": null
     },
