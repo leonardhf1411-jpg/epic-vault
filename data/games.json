@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "lastSync": "2026-12-24T21:15:38.437Z",
+  "lastSync": "2026-12-25T02:27:31.432Z",
   "locale": "es-ES",
   "country": "US",
   "current": [
@@ -76,27 +76,6 @@
       "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/590e0988a2fb79f44d3e31e41fd4949eb76abc41/capsule_184x69.jpg?t=1794474878",
       "steamAppId": "1091500",
       "steamUrl": "https://store.steampowered.com/app/1091500/",
-      "steamRatingPercent": null,
-      "steamRatingText": null,
-      "steamRatingCount": null,
-      "metacritic": null,
-      "expiresAt": "2027-01-04T18:00:00.000Z"
-    },
-    {
-      "id": "steam-feat-3768760",
-      "store": "steam",
-      "storeName": "Steam",
-      "title": "007 First Light",
-      "salePrice": 34.99,
-      "normalPrice": 69.99,
-      "discountPercent": 50,
-      "dealRating": 9.5,
-      "featured": true,
-      "url": "https://store.steampowered.com/app/3768760/",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/93f5c0de8db2d42413f8c1eb4bdb1ccb80f7de65/capsule_616x353.jpg?t=1796919836",
-      "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/244e00f17e6d0b5d1e88320dfbb5a12b483be700/capsule_184x69.jpg?t=1796919836",
-      "steamAppId": "3768760",
-      "steamUrl": "https://store.steampowered.com/app/3768760/",
       "steamRatingPercent": null,
       "steamRatingText": null,
       "steamRatingCount": null,
@@ -237,12 +216,12 @@
       "dealRating": 10,
       "url": "https://www.cheapshark.com/redirect?dealID=6FgBtLeVAhfRHQicVsUlIBV2YA4PmAQMbgcTakTWz3k%3D",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1572270/header.jpg",
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1572270/capsule_231x87.jpg?t=1678492398",
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4312850/debd684f836f828c88ac9b9997cc619a16350181/capsule_231x87.jpg?t=1796970338",
       "steamAppId": "1572270",
       "steamUrl": "https://store.steampowered.com/app/1572270/",
-      "steamRatingPercent": 92,
-      "steamRatingText": "Muy positivas",
-      "steamRatingCount": 190,
+      "steamRatingPercent": 95,
+      "steamRatingText": "Extremadamente positivas",
+      "steamRatingCount": 981,
       "metacritic": null,
       "expiresAt": null
     },
@@ -302,7 +281,7 @@
       "steamUrl": "https://store.steampowered.com/app/1150220/",
       "steamRatingPercent": 79,
       "steamRatingText": "Mayormente positivas",
-      "steamRatingCount": 169574,
+      "steamRatingCount": 169636,
       "metacritic": null,
       "expiresAt": null
     },
@@ -365,7 +344,7 @@
       "steamUrl": "https://store.steampowered.com/app/632470/",
       "steamRatingPercent": 92,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 59012,
+      "steamRatingCount": 59020,
       "metacritic": 97,
       "expiresAt": null
     },
@@ -407,7 +386,7 @@
       "steamUrl": "https://store.steampowered.com/app/373420/",
       "steamRatingPercent": 86,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 12089,
+      "steamRatingCount": 12090,
       "metacritic": 94,
       "expiresAt": null
     },
@@ -426,6 +405,27 @@
       "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1799840/a6f01f7863ee0be19fa710061f41799b84c1f371/capsule_184x69.jpg?t=1797529311",
       "steamAppId": "1799840",
       "steamUrl": "https://store.steampowered.com/app/1799840/",
+      "steamRatingPercent": null,
+      "steamRatingText": null,
+      "steamRatingCount": null,
+      "metacritic": null,
+      "expiresAt": "2027-01-04T18:00:00.000Z"
+    },
+    {
+      "id": "steam-feat-3751260",
+      "store": "steam",
+      "storeName": "Steam",
+      "title": "The Blood of Dawnwalker",
+      "salePrice": 55.99,
+      "normalPrice": 69.99,
+      "discountPercent": 20,
+      "dealRating": 9.5,
+      "featured": true,
+      "url": "https://store.steampowered.com/app/3751260/",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751260/b5a85a6bb1c4a60a28535d421bdd368f86c58437/capsule_616x353.jpg?t=1797865041",
+      "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751260/512cea7b8d6470681fc081ab933290bf14a8f956/capsule_184x69.jpg?t=1797865041",
+      "steamAppId": "3751260",
+      "steamUrl": "https://store.steampowered.com/app/3751260/",
       "steamRatingPercent": null,
       "steamRatingText": null,
       "steamRatingCount": null,
@@ -470,7 +470,7 @@
       "steamUrl": "https://store.steampowered.com/app/1238840/",
       "steamRatingPercent": 86,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 48098,
+      "steamRatingCount": 48109,
       "metacritic": 88,
       "expiresAt": null
     },
@@ -491,7 +491,7 @@
       "steamUrl": "https://store.steampowered.com/app/1336490/",
       "steamRatingPercent": 95,
       "steamRatingText": "Extremadamente positivas",
-      "steamRatingCount": 19607,
+      "steamRatingCount": 19608,
       "metacritic": 91,
       "expiresAt": null
     },
@@ -512,7 +512,7 @@
       "steamUrl": "https://store.steampowered.com/app/238010/",
       "steamRatingPercent": 91,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 13703,
+      "steamRatingCount": 13704,
       "metacritic": 91,
       "expiresAt": null
     },
@@ -573,7 +573,7 @@
       "steamUrl": "https://store.steampowered.com/app/286690/",
       "steamRatingPercent": 88,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 30233,
+      "steamRatingCount": 30237,
       "metacritic": 90,
       "expiresAt": null
     },
@@ -594,7 +594,7 @@
       "steamUrl": "https://store.steampowered.com/app/70/",
       "steamRatingPercent": 96,
       "steamRatingText": "Extremadamente positivas",
-      "steamRatingCount": 60216,
+      "steamRatingCount": 60221,
       "metacritic": 96,
       "expiresAt": null
     },
@@ -678,7 +678,7 @@
       "steamUrl": "https://store.steampowered.com/app/49520/",
       "steamRatingPercent": 90,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 123620,
+      "steamRatingCount": 123626,
       "metacritic": 89,
       "expiresAt": null
     },
@@ -699,7 +699,7 @@
       "steamUrl": "https://store.steampowered.com/app/1388770/",
       "steamRatingPercent": 96,
       "steamRatingText": "Extremadamente positivas",
-      "steamRatingCount": 20525,
+      "steamRatingCount": 20528,
       "metacritic": 89,
       "expiresAt": null
     },
@@ -782,7 +782,7 @@
       "steamUrl": "https://store.steampowered.com/app/1238810/",
       "steamRatingPercent": 71,
       "steamRatingText": "Mayormente positivas",
-      "steamRatingCount": 36023,
+      "steamRatingCount": 36022,
       "metacritic": 81,
       "expiresAt": null
     },
@@ -803,7 +803,7 @@
       "steamUrl": "https://store.steampowered.com/app/48000/",
       "steamRatingPercent": 91,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 13294,
+      "steamRatingCount": 13295,
       "metacritic": 88,
       "expiresAt": null
     },
@@ -844,7 +844,7 @@
       "steamUrl": "https://store.steampowered.com/app/220/",
       "steamRatingPercent": 97,
       "steamRatingText": "Extremadamente positivas",
-      "steamRatingCount": 92869,
+      "steamRatingCount": 92881,
       "metacritic": 96,
       "expiresAt": null
     },
@@ -865,7 +865,7 @@
       "steamUrl": "https://store.steampowered.com/app/1238860/",
       "steamRatingPercent": 83,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 30016,
+      "steamRatingCount": 30018,
       "metacritic": 81,
       "expiresAt": null
     },
@@ -886,7 +886,7 @@
       "steamUrl": "https://store.steampowered.com/app/6850/",
       "steamRatingPercent": 78,
       "steamRatingText": "Mayormente positivas",
-      "steamRatingCount": 1892,
+      "steamRatingCount": 1893,
       "metacritic": 87,
       "expiresAt": null
     },
@@ -928,7 +928,7 @@
       "steamUrl": "https://store.steampowered.com/app/620/",
       "steamRatingPercent": 98,
       "steamRatingText": "Extremadamente positivas",
-      "steamRatingCount": 175843,
+      "steamRatingCount": 175864,
       "metacritic": 95,
       "expiresAt": null
     },
@@ -949,7 +949,7 @@
       "steamUrl": "https://store.steampowered.com/app/612880/",
       "steamRatingPercent": 78,
       "steamRatingText": "Mayormente positivas",
-      "steamRatingCount": 18091,
+      "steamRatingCount": 18095,
       "metacritic": 86,
       "expiresAt": null
     },
@@ -970,7 +970,7 @@
       "steamUrl": "https://store.steampowered.com/app/304430/",
       "steamRatingPercent": 96,
       "steamRatingText": "Extremadamente positivas",
-      "steamRatingCount": 24804,
+      "steamRatingCount": 24806,
       "metacritic": 87,
       "expiresAt": null
     },
@@ -1012,7 +1012,7 @@
       "steamUrl": "https://store.steampowered.com/app/289070/",
       "steamRatingPercent": 85,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 108604,
+      "steamRatingCount": 108611,
       "metacritic": 88,
       "expiresAt": null
     },
@@ -1095,7 +1095,7 @@
       "steamUrl": "https://store.steampowered.com/app/391220/",
       "steamRatingPercent": 92,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 33246,
+      "steamRatingCount": 33249,
       "metacritic": 86,
       "expiresAt": null
     },
@@ -1137,7 +1137,7 @@
       "steamUrl": "https://store.steampowered.com/app/323190/",
       "steamRatingPercent": 92,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 39580,
+      "steamRatingCount": 39582,
       "metacritic": 84,
       "expiresAt": null
     },
@@ -1199,7 +1199,7 @@
       "steamUrl": "https://store.steampowered.com/app/2909400/",
       "steamRatingPercent": 78,
       "steamRatingText": "Mayormente positivas",
-      "steamRatingCount": 14885,
+      "steamRatingCount": 14887,
       "metacritic": 90,
       "expiresAt": null
     },
@@ -1220,7 +1220,7 @@
       "steamUrl": "https://store.steampowered.com/app/3900/",
       "steamRatingPercent": 92,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 1967,
+      "steamRatingCount": 1968,
       "metacritic": 94,
       "expiresAt": null
     },
