@@ -1,36 +1,18 @@
 {
   "schemaVersion": 2,
-  "lastSync": "2026-12-31T12:09:47.587Z",
+  "lastSync": "2026-12-31T21:50:11.290Z",
   "locale": "es-ES",
   "country": "US",
   "current": [
     {
-      "id": "59e442a7230d4f5ea04d51c79d4eda1e",
-      "title": "Another Crab's Treasure",
-      "description": "Another Crab's Treasure",
-      "seller": "Epic Games Store",
-      "offerType": "OTHERS",
-      "url": "https://store.epicgames.com/es-ES/free-games",
-      "imageWide": "https://cdn1.epicgames.com/spt-assets/5511fb078e7a4e948cb979268b3628e3/another-crabs-treasure-18jae.jpg",
-      "imageTall": "https://cdn1.epicgames.com/spt-assets/5511fb078e7a4e948cb979268b3628e3/another-crabs-treasure-1n70t.jpg",
-      "originalPrice": 0,
-      "originalPriceFormatted": null,
-      "currency": "USD",
-      "startDate": "2026-12-30T16:00:00.000Z",
-      "endDate": "2026-12-31T16:00:00.000Z",
-      "isMystery": true
-    }
-  ],
-  "upcoming": [
-    {
       "id": "bc46e442de0b4d2aaf317a947e1c0ce1",
-      "title": "Mystery Game 16 - Holiday Sale 2026",
-      "description": "Mystery Game 16 - Holiday Sale 2026",
+      "title": "PAYDAY 3",
+      "description": "PAYDAY 3",
       "seller": "Epic Games Store",
       "offerType": "OTHERS",
       "url": "https://store.epicgames.com/es-ES/free-games",
-      "imageWide": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
-      "imageTall": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-1200x1600_1200x1600-a148525911534c89b68b79a95df09121",
+      "imageWide": "https://cdn1.epicgames.com/spt-assets/9e95cc2275034ed6b2e3786f8d50110e/payday-3-xcwwt.jpg",
+      "imageTall": "https://cdn1.epicgames.com/spt-assets/9e95cc2275034ed6b2e3786f8d50110e/payday-3-1vuqg.jpg",
       "originalPrice": 0,
       "originalPriceFormatted": null,
       "currency": "USD",
@@ -39,6 +21,7 @@
       "isMystery": true
     }
   ],
+  "upcoming": [],
   "deals": [
     {
       "id": "steam-feat-1174180",
@@ -119,7 +102,7 @@
       "steamUrl": "https://store.steampowered.com/app/315210/",
       "steamRatingPercent": 62,
       "steamRatingText": "Variadas",
-      "steamRatingCount": 7877,
+      "steamRatingCount": 7878,
       "metacritic": 63,
       "expiresAt": null
     },
@@ -407,7 +390,7 @@
       "steamUrl": "https://store.steampowered.com/app/632470/",
       "steamRatingPercent": 92,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 59131,
+      "steamRatingCount": 59140,
       "metacritic": 97,
       "expiresAt": null
     },
@@ -427,7 +410,7 @@
       "steamUrl": "https://store.steampowered.com/app/1150220/",
       "steamRatingPercent": 79,
       "steamRatingText": "Mayormente positivas",
-      "steamRatingCount": 170512,
+      "steamRatingCount": 170605,
       "metacritic": null,
       "expiresAt": null
     },
@@ -469,7 +452,7 @@
       "steamUrl": "https://store.steampowered.com/app/1238820/",
       "steamRatingPercent": 70,
       "steamRatingText": "Mayormente positivas",
-      "steamRatingCount": 5730,
+      "steamRatingCount": 5731,
       "metacritic": 89,
       "expiresAt": null
     },
@@ -490,7 +473,7 @@
       "steamUrl": "https://store.steampowered.com/app/1238840/",
       "steamRatingPercent": 86,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 48224,
+      "steamRatingCount": 48234,
       "metacritic": 88,
       "expiresAt": null
     },
@@ -510,7 +493,7 @@
       "steamUrl": "https://store.steampowered.com/app/1154030/",
       "steamRatingPercent": 81,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 7826,
+      "steamRatingCount": 7830,
       "metacritic": null,
       "expiresAt": null
     },
@@ -531,7 +514,7 @@
       "steamUrl": "https://store.steampowered.com/app/1154030/",
       "steamRatingPercent": 81,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 7826,
+      "steamRatingCount": 7830,
       "metacritic": null,
       "expiresAt": null
     },
@@ -552,7 +535,7 @@
       "steamUrl": "https://store.steampowered.com/app/1336490/",
       "steamRatingPercent": 94,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 19704,
+      "steamRatingCount": 19716,
       "metacritic": 91,
       "expiresAt": null
     },
@@ -634,7 +617,7 @@
       "steamUrl": "https://store.steampowered.com/app/286690/",
       "steamRatingPercent": 88,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 30324,
+      "steamRatingCount": 30325,
       "metacritic": 90,
       "expiresAt": null
     },
@@ -655,7 +638,7 @@
       "steamUrl": "https://store.steampowered.com/app/70/",
       "steamRatingPercent": 96,
       "steamRatingText": "Extremadamente positivas",
-      "steamRatingCount": 60381,
+      "steamRatingCount": 60402,
       "metacritic": 96,
       "expiresAt": null
     },
@@ -676,7 +659,7 @@
       "steamUrl": "https://store.steampowered.com/app/8930/",
       "steamRatingPercent": 95,
       "steamRatingText": "Extremadamente positivas",
-      "steamRatingCount": 79153,
+      "steamRatingCount": 79160,
       "metacritic": 90,
       "expiresAt": null
     },
@@ -718,7 +701,7 @@
       "steamUrl": "https://store.steampowered.com/app/49520/",
       "steamRatingPercent": 90,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 123679,
+      "steamRatingCount": 123684,
       "metacritic": 89,
       "expiresAt": null
     },
@@ -739,7 +722,7 @@
       "steamUrl": "https://store.steampowered.com/app/1388770/",
       "steamRatingPercent": 96,
       "steamRatingText": "Extremadamente positivas",
-      "steamRatingCount": 20564,
+      "steamRatingCount": 20566,
       "metacritic": 89,
       "expiresAt": null
     },
@@ -801,7 +784,7 @@
       "steamUrl": "https://store.steampowered.com/app/1171690/",
       "steamRatingPercent": 69,
       "steamRatingText": "Variadas",
-      "steamRatingCount": 14781,
+      "steamRatingCount": 14782,
       "metacritic": null,
       "expiresAt": null
     },
@@ -822,7 +805,7 @@
       "steamUrl": "https://store.steampowered.com/app/1238810/",
       "steamRatingPercent": 71,
       "steamRatingText": "Mayormente positivas",
-      "steamRatingCount": 36079,
+      "steamRatingCount": 36085,
       "metacritic": 81,
       "expiresAt": null
     },
@@ -843,7 +826,7 @@
       "steamUrl": "https://store.steampowered.com/app/48000/",
       "steamRatingPercent": 91,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 13320,
+      "steamRatingCount": 13324,
       "metacritic": 88,
       "expiresAt": null
     },
@@ -865,27 +848,6 @@
       "steamRatingText": null,
       "steamRatingCount": null,
       "metacritic": null,
-      "expiresAt": null
-    },
-    {
-      "id": "steam-iBeQV4O0NaOIgrU9bYxkJz9VGCFNBef9yyhyPpbvVjk%3D",
-      "store": "steam",
-      "storeName": "Steam",
-      "title": "Inversion",
-      "salePrice": 0.74,
-      "normalPrice": 4.99,
-      "discountPercent": 85,
-      "dealRating": 8.3,
-      "featured": false,
-      "url": "https://store.steampowered.com/app/212410/",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/212410/header.jpg",
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1505430/capsule_231x87.jpg?t=1782158774",
-      "steamAppId": "212410",
-      "steamUrl": "https://store.steampowered.com/app/212410/",
-      "steamRatingPercent": 60,
-      "steamRatingText": "Variadas",
-      "steamRatingCount": 465,
-      "metacritic": 59,
       "expiresAt": null
     },
     {
@@ -925,7 +887,7 @@
       "steamUrl": "https://store.steampowered.com/app/220/",
       "steamRatingPercent": 97,
       "steamRatingText": "Extremadamente positivas",
-      "steamRatingCount": 93078,
+      "steamRatingCount": 93100,
       "metacritic": 96,
       "expiresAt": null
     },
@@ -967,7 +929,7 @@
       "steamUrl": "https://store.steampowered.com/app/1238860/",
       "steamRatingPercent": 83,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 30066,
+      "steamRatingCount": 30068,
       "metacritic": 81,
       "expiresAt": null
     },
@@ -988,7 +950,7 @@
       "steamUrl": "https://store.steampowered.com/app/6850/",
       "steamRatingPercent": 78,
       "steamRatingText": "Mayormente positivas",
-      "steamRatingCount": 1897,
+      "steamRatingCount": 1896,
       "metacritic": 87,
       "expiresAt": null
     },
@@ -1030,7 +992,7 @@
       "steamUrl": "https://store.steampowered.com/app/620/",
       "steamRatingPercent": 98,
       "steamRatingText": "Extremadamente positivas",
-      "steamRatingCount": 176123,
+      "steamRatingCount": 176146,
       "metacritic": 95,
       "expiresAt": null
     },
@@ -1051,8 +1013,28 @@
       "steamUrl": "https://store.steampowered.com/app/612880/",
       "steamRatingPercent": 78,
       "steamRatingText": "Mayormente positivas",
-      "steamRatingCount": 18169,
+      "steamRatingCount": 18173,
       "metacritic": 86,
+      "expiresAt": null
+    },
+    {
+      "id": "epic-HjnxtTip16z%2BJq6iZ3JtaasGLI1OUA7aeLN61h9THJI%3D",
+      "store": "epic",
+      "storeName": "Epic Games",
+      "title": "The Crew Motorfest Headliners Edition",
+      "salePrice": 29.69,
+      "normalPrice": 89.99,
+      "discountPercent": 67,
+      "dealRating": 8.6,
+      "url": "https://www.cheapshark.com/redirect?dealID=HjnxtTip16z%2BJq6iZ3JtaasGLI1OUA7aeLN61h9THJI%3D",
+      "image": "https://store.ubisoft.com/dw/image/v2/ABBS_PRD/on/demandware.static/-/Sites-masterCatalog/default/dwba2bf2ec/images/large/6a98a2afc5dcfc4d13c96ee5.jpg?sw=197&amp;sh=261&amp;sm=fit",
+      "thumb": "https://store.ubisoft.com/dw/image/v2/ABBS_PRD/on/demandware.static/-/Sites-masterCatalog/default/dwba2bf2ec/images/large/6a98a2afc5dcfc4d13c96ee5.jpg?sw=197&amp;sh=261&amp;sm=fit",
+      "steamAppId": null,
+      "steamUrl": null,
+      "steamRatingPercent": null,
+      "steamRatingText": null,
+      "steamRatingCount": null,
+      "metacritic": null,
       "expiresAt": null
     },
     {
@@ -1072,7 +1054,7 @@
       "steamUrl": "https://store.steampowered.com/app/304430/",
       "steamRatingPercent": 96,
       "steamRatingText": "Extremadamente positivas",
-      "steamRatingCount": 24845,
+      "steamRatingCount": 24848,
       "metacritic": 87,
       "expiresAt": null
     },
@@ -1114,7 +1096,7 @@
       "steamUrl": "https://store.steampowered.com/app/289070/",
       "steamRatingPercent": 85,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 108705,
+      "steamRatingCount": 108717,
       "metacritic": 88,
       "expiresAt": null
     },
@@ -1156,7 +1138,7 @@
       "steamUrl": "https://store.steampowered.com/app/418240/",
       "steamRatingPercent": 94,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 9139,
+      "steamRatingCount": 9140,
       "metacritic": 85,
       "expiresAt": null
     },
@@ -1177,7 +1159,7 @@
       "steamUrl": "https://store.steampowered.com/app/391220/",
       "steamRatingPercent": 92,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 33327,
+      "steamRatingCount": 33337,
       "metacritic": 86,
       "expiresAt": null
     },
@@ -1219,8 +1201,29 @@
       "steamUrl": "https://store.steampowered.com/app/323190/",
       "steamRatingPercent": 92,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 39657,
+      "steamRatingCount": 39666,
       "metacritic": 84,
+      "expiresAt": null
+    },
+    {
+      "id": "steam-4Qck4RHBfza55qmx04vbr3QeQKr8Jc322pFaUbKOQpg%3D",
+      "store": "steam",
+      "storeName": "Steam",
+      "title": "SteamWorld Dig 2",
+      "salePrice": 1.99,
+      "normalPrice": 19.99,
+      "discountPercent": 90,
+      "dealRating": 7.9,
+      "featured": false,
+      "url": "https://store.steampowered.com/app/571310/",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/571310/header.jpg",
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/571310/capsule_231x87.jpg?t=1726132098",
+      "steamAppId": "571310",
+      "steamUrl": "https://store.steampowered.com/app/571310/",
+      "steamRatingPercent": 95,
+      "steamRatingText": "Extremadamente positivas",
+      "steamRatingCount": 3133,
+      "metacritic": 85,
       "expiresAt": null
     },
     {
@@ -1244,26 +1247,6 @@
       "expiresAt": null
     },
     {
-      "id": "epic-Q%2FG36SByFK5fUA9fKhyVMEJr%2B0XuKuvs%2B7hBNciv%2Fmg%3D",
-      "store": "epic",
-      "storeName": "Epic Games",
-      "title": "FINAL FANTASY VII REBIRTH",
-      "salePrice": 7.49,
-      "normalPrice": 49.99,
-      "discountPercent": 85,
-      "dealRating": 7.9,
-      "url": "https://www.cheapshark.com/redirect?dealID=Q%2FG36SByFK5fUA9fKhyVMEJr%2B0XuKuvs%2B7hBNciv%2Fmg%3D",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2909400/header.jpg",
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2909400/61fda2e598f865ba6e985830661b98f3167e4ccc/capsule_231x87.jpg?t=1793774936",
-      "steamAppId": "2909400",
-      "steamUrl": "https://store.steampowered.com/app/2909400/",
-      "steamRatingPercent": 77,
-      "steamRatingText": "Mayormente positivas",
-      "steamRatingCount": 15029,
-      "metacritic": 90,
-      "expiresAt": null
-    },
-    {
       "id": "steam-khSrhkgpaxgOWWEYV9MdKid%2FcDzIGa0zHzvh5j73lLo%3D",
       "store": "steam",
       "storeName": "Steam",
@@ -1280,7 +1263,7 @@
       "steamUrl": "https://store.steampowered.com/app/3900/",
       "steamRatingPercent": 92,
       "steamRatingText": "Muy positivas",
-      "steamRatingCount": 1969,
+      "steamRatingCount": 1968,
       "metacritic": 94,
       "expiresAt": null
     }
